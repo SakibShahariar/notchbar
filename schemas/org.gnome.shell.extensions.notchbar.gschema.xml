@@ -21,7 +21,7 @@
     </key>
     <key name="top-margin" type="i">
       <range min="0" max="64"/>
-      <default>38</default>
+      <default>6</default>
       <summary>Gap between the top of the screen and the island in pill mode, in pixels</summary>
     </key>
     <key name="task-threshold-sec" type="i">
@@ -148,6 +148,10 @@
     <key name="tweak-hide-clock" type="b">
       <default>false</default>
       <summary>Hide the top bar clock; the island shows the time and calendar instead</summary>
+    </key>
+    <key name="tweak-hide-clock-when-island" type="b">
+      <default>true</default>
+      <summary>Hide the top bar clock only while the island is shown (fork default)</summary>
     </key>
     <key name="tweak-tray-in-island" type="b">
       <default>false</default>

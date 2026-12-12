@@ -242,6 +242,31 @@ just below the panel and never covers the centre clock. Tradeoff: it
 briefly overlays window tops instead. Live dconf set to 38 and demoed
 (task + peek); schema default updated to match.
 
+### 2026-12-12 — Reverted below-panel pill; dynamic clock hide instead
+
+User decision: `top-margin` back to 6 (live + schema default). New fork
+setting `tweak-hide-clock-when-island` (default true): TopBarTweaks hides
+the centre clock via ForcedHide while `!island.hidden`, restored when the
+island fades out; driven from `_applyState`. Permanent `tweak-hide-clock`
+still wins if both are on. Prefs switch added on the Desktop page.
+
+### 2026-12-12 — Dynamic clock-hide verified; nested-test correction
+
+- New `tests/nested/t_clockwhen.sh`: 6/6 PASS (idle visible, shown
+  hidden, collapsed restored, setting-off respected, re-enable hides,
+  disable restores). Two bugs found+fixed by it: `_tweaks` is an array
+  (named `_topBarTweaks` reference added) and `setShown` must respect
+  the tweak's enabled state.
+- Correction to the Phase 3 log: nested runs without
+  `DI_NO_VERSION_CHECK=1` had Eval silently blocked (test helper
+  declares Shell 46 only), so ev-driven checks were no-ops on this
+  host. Re-run properly with the flag: `t_clockwhen`, `t_island`,
+  `t_macos_look`, `t_features`, `t_banner`, `t_qslook` all pass with
+  0 NOT ACTIVE / 0 JS ERRORs — including `t_banner` (0x TRAY NOT
+  HIDDEN; the earlier timeouts were the blocked-Eval artifact, on
+  upstream too).
+- Live session needs one more relogin to load the new code+schema.
+
 ## Open decisions
 
 - D1 `notification-peek`: off (stock banners, recommended for trial) vs on.

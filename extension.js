@@ -256,8 +256,9 @@ export default class DynamicIslandExtension extends Extension {
                 this._isExpanded() && this._views.dashboard.tab === tab,
             relayout: () => this._island && this._applyState(),
         });
+        this._topBarTweaks = new TopBarTweaks(this._settings);
         this._tweaks = [
-            new TopBarTweaks(this._settings),
+            this._topBarTweaks,
             new TopBarLookTweaks(this._settings, solid => this._island?.setBarSolid(solid)),
             new DesktopTweaks(this._settings),
             new QuickSettingsLookTweaks(this._settings),
@@ -720,6 +721,8 @@ export default class DynamicIslandExtension extends Extension {
 
         island.setInteractive(Boolean(view));
         island.setHidden('idle', idleHidden);
+        // Fork: island shown over the centre clock -> hide the clock with it.
+        this._topBarTweaks?.setIslandShown(!island.hidden);
         // Only while the idle pill itself is on the island: another activity's view (even
         // during the pill's outgoing fade) means a bounce waits until the pill is back.
         this._views.dashboard?.mascot.setRunning(island.visible && !island.hidden &&
@@ -778,6 +781,7 @@ export default class DynamicIslandExtension extends Extension {
         this._alertProviders = null;
         this._tweaks?.forEach(t => t.destroy());
         this._tweaks = null;
+        this._topBarTweaks = null;
         this._otp?.destroy();
         this._otp = null;
         // Kills the voice agent (and any claude/whisper it runs) and removes its shortcut.

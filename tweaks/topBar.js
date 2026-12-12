@@ -50,10 +50,48 @@ function clockRightTweak() {
     };
 }
 
+// Fork: hide the centre clock only while the island is shown over it, restore it
+// when the island fades out (auto-hide idle). Driven by the extension's _applyState.
+function hideClockWhenShownTweak() {
+    let hider = null;
+    let shown = false;
+    let enabled = false;
+    const sync = () => {
+        if (!enabled)
+            return;
+        const actor = Main.panel.statusArea.dateMenu?.container;
+        if (!actor)
+            return;
+        if (shown && !hider)
+            hider = new ForcedHide(actor);
+        else if (!shown && hider) {
+            hider.restore();
+            hider = null;
+        }
+    };
+    return {
+        apply() {
+            enabled = true;
+            sync();
+        },
+        reset() {
+            enabled = false;
+            shown = false;
+            hider?.restore();
+            hider = null;
+        },
+        setShown(value) {
+            shown = Boolean(value);
+            sync();
+        },
+    };
+}
+
 export class TopBarTweaks {
     constructor(settings) {
         const dateMenu = () => Main.panel.statusArea.dateMenu;
-        this._set = new TweakSet(settings, {
+        this._clockWhenShown = hideClockWhenShownTweak();
+        const tweaks = {
             'tweak-clock-right': clockRightTweak(),
             // The island shows the time and the calendar now.
             'tweak-hide-clock': hideTweak(() => dateMenu()?.container),
@@ -62,7 +100,17 @@ export class TopBarTweaks {
             'tweak-hide-calendar-events': hideTweak(() => dateMenu()?._eventsItem),
             'tweak-hide-world-clocks': hideTweak(() => dateMenu()?._clocksItem),
             'tweak-hide-calendar-weather': hideTweak(() => dateMenu()?._weatherItem),
-        });
+        };
+        // Older compiled schemas (mid-upgrade) may not have the fork key yet.
+        if (!settings?.settings_schema || settings.settings_schema.has_key('tweak-hide-clock-when-island'))
+            tweaks['tweak-hide-clock-when-island'] = this._clockWhenShown;
+        this._set = new TweakSet(settings, tweaks);
+    }
+
+    setIslandShown(shown) {
+        // Permanent hide-clock wins; two ForcedHides on one actor would fight.
+        const permanent = this._set.active.includes('tweak-hide-clock');
+        this._clockWhenShown.setShown(Boolean(shown) && !permanent);
     }
 
     get active() {
