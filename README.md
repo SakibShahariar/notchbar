@@ -484,6 +484,18 @@ Remove the `source` line from `~/.bashrc` / `~/.zshrc`, the `~/.local/bin/island
 
 ## Changelog
 
+### 0.3.0 (2026-12-12)
+
+- **Answer prompts in the island** (off by default): Claude Code permission requests and
+  questions, sudo / ssh / git passwords and `island ask` from your scripts show up in the island
+  and you answer there. While you're in the asking terminal, it asks there instead. Needs the
+  small `notchbar-ask` helper, built from source (`helper/install.sh`, needs Rust). Details:
+  [docs/prompts.md](docs/prompts.md).
+- **Shelf and clipboard in one tab:** Pinned (files, links, pinned text) on top, Recent (your last
+  15 copies, now including files copied in Files) below, with a pin button. Super+V opens it.
+- Fixed a task alert that stayed on "Running" after a command finished in terminals that add
+  their own prompt hooks (Ghostty, oh-my-posh).
+
 ### 0.2.2 (2026-12-12)
 
 - Cleaner, smaller code: about 560 fewer lines, with duplicated save/load, settings-row, shortcut
