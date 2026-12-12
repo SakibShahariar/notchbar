@@ -195,6 +195,26 @@ readable in System tab.
 - Tests: `t_macos_look` and `t_qslook` now set the keys they exercise
   explicitly instead of assuming upstream defaults.
 
+### 2026-12-12 — Phase 3 fork install + test suite (executed, relogin pending)
+
+- Installed dir replaced with symlink:
+  `~/.local/share/gnome-shell/extensions/notchbar@snehangshu2002.github.io`
+  -> `~/Projects/notchbar`. Previous real dir moved to
+  `~/Projects/notchbar-installed-removed-20261212.bak` (identical to the
+  Phase 0 backup). The ~/.bashrc hook and ~/.local/bin/island now resolve
+  into the fork automatically.
+- Main session still runs the cached upstream module until logout/login
+  (info shows Version 0.2.1, not yet +sakib.1) — expected on Wayland.
+  dconf trial values already match the fork defaults.
+- Headless GNOME 51 nested tests on the fork: `t_island` clean,
+  `t_macos_look` clean, `t_qslook` clean, `t_features` clean (clean
+  disable leaves 0 island actors). `t_banner`: 6x `TRAY NOT HIDDEN`
+  timeouts — reproduced identically (6x) on unmodified upstream 5a16e19
+  in a clean worktree, so pre-existing on this headless 51.2 setup,
+  not a fork regression.
+- Pending manual after relogin: themed island visual check, lock/unlock,
+  media/volume live check.
+
 ## Open decisions
 
 - D1 `notification-peek`: off (stock banners, recommended for trial) vs on.
