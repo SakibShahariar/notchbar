@@ -2,12 +2,12 @@ import St from 'gi://St';
 
 // Cairo colours matching stylesheet.css (cairo can't read CSS, so they live here too).
 export const COLORS = {
-    normal: [1.0, 0.71, 0.60], // primary #ffb59a (fork theme)
+    normal: [0.67, 0.80, 0.81], // primary #accdce (fork theme)
     warn: [1.0, 0.62, 0.04],
     crit: [1.0, 0.71, 0.67], // error #ffb4ab
-    down: [1.0, 0.71, 0.60],
+    down: [0.67, 0.80, 0.81],
     up: [0.19, 0.82, 0.35],
-    dim: [0.98, 0.87, 0.83], // on_surface #f9ddd3
+    dim: [0.89, 0.89, 0.89], // on_surface #e3e2e2
 };
 
 function roundedRect(cr, x, y, w, h, r) {
@@ -56,7 +56,7 @@ export class Sparkline {
     }
 
     _draw(cr, w, h) {
-        cr.setSourceRGBA(0.98, 0.87, 0.83, 0.12);
+        cr.setSourceRGBA(0.89, 0.89, 0.89, 0.12);
         cr.setLineWidth(1);
         for (const frac of [0.5, 1]) {
             const y = Math.round(h - 0.5 - (h - 1) * frac) + 0.5;
@@ -116,7 +116,7 @@ export class CoreBars {
         this._cores.forEach((pct, i) => {
             const x = x0 + (i % perRow) * (barW + gap);
             const y = Math.floor(i / perRow) * (barH + rowGap);
-            cr.setSourceRGBA(0.98, 0.87, 0.83, 0.14);
+            cr.setSourceRGBA(0.89, 0.89, 0.89, 0.14);
             roundedRect(cr, x, y, barW, barH, 2);
             cr.fill();
             const fill = barH * Math.min(1, Math.max(0, pct / 100));
@@ -139,7 +139,7 @@ export function makeGlyph(kind, size = 12) {
         const cr = area.get_context();
         const [w, h] = area.get_surface_size();
         try {
-            cr.setSourceRGBA(0.98, 0.87, 0.83, 0.7);
+            cr.setSourceRGBA(0.89, 0.89, 0.89, 0.7);
             cr.setLineWidth(1.2);
             if (kind === 'cpu') {
                 // Chip: body with pins on every side.

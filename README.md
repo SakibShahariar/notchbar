@@ -51,8 +51,8 @@ features stay, but the top bar is left untouched:
 - macOS transparent top bar and island-style Quick Settings are **off by default**
 - Island defaults to floating pill, hides when idle, notification peek and mascot off
 - Centre clock hides only while the island is shown over it, then returns
-- Island themed to a Matugen Material palette (surface_container `#2b1c17`,
-  primary `#ffb59a`) — see `docs/personal-plan.md`
+- Island themed to the current Matugen Material palette — after a palette
+  change run `tools/apply-material-palette.sh` (see `docs/personal-plan.md`)
 
 ## Contents
 

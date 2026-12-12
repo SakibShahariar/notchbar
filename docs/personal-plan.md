@@ -267,6 +267,21 @@ still wins if both are on. Prefs switch added on the Desktop page.
   upstream too).
 - Live session needs one more relogin to load the new code+schema.
 
+### 2026-12-12 — Re-theme script; desktop palette had already changed
+
+- Answer to "does it change colour when theme changes": no — fork palette
+  was hardcoded. Added `tools/apply-material-palette.sh`: reads Matugen
+  tokens from `~/.config/gtk-4.0/colors.css`, rewrites fork hexes in
+  `stylesheet.css` + `ui/islandFx.js` + `graph.js` (placeholder pass,
+  no collision), prints pair contrasts, and self-updates its OLD_*
+  constants so repeat runs stay correct. Verified idempotent.
+- Discovery on first run: the desktop palette itself had changed today
+  (Matugen source `#dc5312` orange -> `#2d4c4d` teal), so the island was
+  mismatched. Script re-themed it: surface_container `#1e2020`,
+  primary `#accdce`, on_surface `#e3e2e2`. Headless `t_island` passes.
+- Live session needs a relogin to load the teal CSS/JS. Future palette
+  changes: run the script, commit, relogin.
+
 ## Open decisions
 
 - D1 `notification-peek`: off (stock banners, recommended for trial) vs on.

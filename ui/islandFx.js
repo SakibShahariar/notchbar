@@ -4,12 +4,12 @@ import St from 'gi://St';
 
 const SHINE_MS = 1800;
 const DRIFT_MS = [5200, 7400];
-const DEFAULT_GLOW = [255, 181, 154]; // Material primary #ffb59a (fork theme)
+const DEFAULT_GLOW = [172, 205, 206]; // Material primary #accdce (fork theme)
 
 // The glow sits behind text, so a pale album colour at full strength washed secondary text
 // (on_surface at 65%) down to 1.9:1. Each colour gets the strongest alpha up to GLOW_MAX_ALPHA that
 // still leaves that text 4.5:1 where both blobs overlap (Apple HIG, Accessibility > Vision).
-const TEXT_RGB = [249, 221, 211]; // on_surface #f9ddd3 (fork theme)
+const TEXT_RGB = [227, 226, 226]; // on_surface #e3e2e2 (fork theme)
 const GLOW_MAX_ALPHA = 0.42;
 const GLOW_MIN_ALPHA = 0.05;
 const TEXT_ALPHA = 0.65;
