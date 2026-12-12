@@ -7,7 +7,7 @@
         <choice value="notch"/>
         <choice value="pill"/>
       </choices>
-      <default>'notch'</default>
+      <default>'pill'</default>
       <summary>Dock flush to the top edge (notch) or float as a rounded pill</summary>
     </key>
     <key name="monitor-mode" type="s">
@@ -52,11 +52,11 @@
       <summary>Open an activity's details while the pointer is over the island</summary>
     </key>
     <key name="auto-hide-idle" type="b">
-      <default>false</default>
+      <default>true</default>
       <summary>Fade the island out when there is nothing to show</summary>
     </key>
     <key name="notification-peek" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Briefly expand incoming notifications inside the island</summary>
     </key>
     <key name="enable-file-shelf" type="b">
@@ -154,15 +154,15 @@
       <summary>Move top bar tray icons into the island dashboard, keeping only Quick Settings on the right</summary>
     </key>
     <key name="tweak-macos-topbar" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Transparent top bar on desktop (dark icons over a light wallpaper), black when maximized, borderless macOS status icons</summary>
     </key>
     <key name="tweak-island-quick-settings" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Restyle the Quick Settings menu (right side of the top bar) to match the island</summary>
     </key>
     <key name="mascot-enabled" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Show the mascot bot in the idle island</summary>
     </key>
     <key name="mascot-shape" type="s">

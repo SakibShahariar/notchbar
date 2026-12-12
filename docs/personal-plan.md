@@ -183,6 +183,18 @@ readable in System tab.
   CRITICALs after `glib-compile-schemas schemas/`. Visual check on the
   live bar still pending (requires Phase 3 symlink install).
 
+### 2026-12-12 — Phase 2 fork defaults (executed)
+
+- Schema defaults changed to the Phase 1 trial winners:
+  `tweak-macos-topbar=false`, `tweak-island-quick-settings=false`,
+  `auto-hide-idle=true`, `island-style='pill'`,
+  `notification-peek=false`, `mascot-enabled=false`.
+- `metadata.json`: `version-name 0.2.1+sakib.1`, url -> this fork (GPL §5a
+  modified marking; LICENSE untouched).
+- README: fork note + default claims updated.
+- Tests: `t_macos_look` and `t_qslook` now set the keys they exercise
+  explicitly instead of assuming upstream defaults.
+
 ## Open decisions
 
 - D1 `notification-peek`: off (stock banners, recommended for trial) vs on.

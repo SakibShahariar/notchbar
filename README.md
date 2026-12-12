@@ -44,6 +44,15 @@ pieces of the top bar you would otherwise keep around.
 > Screenshots below are real captures of the extension running in GNOME Shell 46. The animated
 > diagrams are illustrations drawn to the same sizes and timings as the code.
 
+## This fork (SakibShahariar/notchbar, modified 2026-12-12)
+
+Personal fork of snehangshu2002/notchbar 0.2.1, GPL-3.0-or-later. Island
+features stay, but the top bar is left untouched:
+- macOS transparent top bar and island-style Quick Settings are **off by default**
+- Island defaults to floating pill, hides when idle, notification peek and mascot off
+- Island themed to a Matugen Material palette (surface_container `#2b1c17`,
+  primary `#ffb59a`) — see `docs/personal-plan.md`
+
 ## Contents
 
 - [Features](#features)
@@ -94,8 +103,8 @@ activity can wait next to it in a small split pill.
 
 When nothing is happening the island shows the date and time, with a small pixel mascot whose eyes
 follow your pointer. You can switch it to time + CPU + RAM, or time only. The island can dock flush
-to the top edge like a notch (default) or float as a rounded pill, and can fade out completely
-when idle.
+to the top edge like a notch or float as a rounded pill (this fork's default), and can fade out completely
+when idle (this fork's default).
 
 ### Now playing
 
@@ -247,10 +256,10 @@ every one is undone when you switch it off or disable the extension.
 - Bring windows that ask for attention to the front
 - Animation speed for all of GNOME Shell
 - Hide the top bar clock (the island shows it), move tray icons into the dashboard
-- Quick Settings menu styled to match the island (on by default)
+- Quick Settings menu styled to match the island (off by default in this fork)
 
-The transparent top bar, which turns solid black and fuses with the notch when a window is
-maximized, is on by default and can be turned off on the Island page.
+The transparent top bar, which turns solid surface-coloured and fuses with the notch when a window is
+maximized, is off by default in this fork and can be turned on on the Island page.
 
 ## Installation
 
@@ -370,14 +379,14 @@ Extensions app. There are three pages.
 
 | Setting | Default | Notes |
 | --- | --- | --- |
-| Island style | macOS Notch | Docked to the top edge with curved ears, or Floating Pill |
+| Island style | Floating Pill (this fork) | Docked to the top edge with curved ears, or Floating Pill |
 | Monitor placement | Primary monitor | Primary, active (the monitor with the focused window) or all monitors |
 | Animation style | macOS Spring | macOS Spring, Fluid, Smooth, Default, Bouncy or Snappy |
-| macOS transparent top bar | On | Transparent over the desktop, solid black when a window is maximized |
+| macOS transparent top bar | Off (this fork) | Transparent over the desktop, solid surface when a window is maximized |
 | Dashboard width / height | 560 × 330 | Size of the opened dashboard |
 | Expand on hover | Off | Open details while the pointer is over the island |
-| Hide when idle | Off | Fade out when there is nothing to show; hover the top edge to reveal |
-| Notification banner peek | On | New notifications peek out of the island |
+| Hide when idle | On (this fork) | Fade out when there is nothing to show; hover the top edge to reveal |
+| Notification banner peek | Off (this fork) | New notifications peek out of the island |
 | File drop shelf | On | The [Shelf](#file-drop-shelf) tab: drop, paste or pick files to hold for later |
 | Scroll wheel volume | On | Scroll on the island or media card |
 | Task alert threshold | 10 s | Minimum command duration for task alerts |

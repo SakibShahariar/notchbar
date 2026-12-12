@@ -14,7 +14,8 @@ if [ -f "$BMS_CSS" ]; then
   echo "-- 0: simulating Blur my Shell popup blur (dark)"
   ev "imports.gi.St.ThemeContext.get_for_stage(global.stage).get_theme().load_stylesheet(imports.gi.Gio.File.new_for_path('$BMS_CSS')); Main.uiGroup.add_style_class_name('bms-popup-background-dark'); Main.panel.statusArea.quickSettings.menu.box.add_style_class_name('bms-popup-blur-parent'); 'ok'"
 fi
-echo "-- 1: on by default, menu tagged, black background"
+ev "$Q e._settings.set_boolean('tweak-island-quick-settings', true); 'ok'" >/dev/null; sleep 0.5
+echo "-- 1: switched on (fork default is off), menu tagged, themed background"
 ev "$Q m.open(false); 'ok'" >/dev/null; sleep 1
 ev "$info"; shot qs_on
 echo "-- 2: a toggle's checked colours come from our CSS"

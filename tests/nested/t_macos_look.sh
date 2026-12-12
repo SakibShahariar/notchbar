@@ -5,7 +5,8 @@ X='const e=Main.extensionManager.lookup("notchbar@snehangshu2002.github.io").sta
 count='JSON.stringify({islands:Main.layoutManager.uiGroup.get_children().filter(a => a.style_class?.startsWith("di-island")).length, ears:Main.layoutManager.uiGroup.get_children().filter(a => a.style_class === "di-notch-ear").length})'
 gnome-extensions enable $U; wait_active; sleep 2
 
-echo "-- 1: Notch mode (default): y=0, :notch pseudo-class, ears visible"
+ev "$X e._settings.set_string('island-style', 'notch'); 'ok'" >/dev/null; sleep 0.4
+echo "-- 1: Notch mode (explicit; fork default is pill): y=0, :notch pseudo-class, ears visible"
 ev "$X JSON.stringify({style:e._settings.get_string('island-style'), y:i.y, monY:Main.layoutManager.primaryMonitor.y, notch:i.has_style_pseudo_class('notch'), pill:i.has_style_pseudo_class('pill'), earL:ears._left.visible, earR:ears._right.visible, earLX:Math.round(ears._left.x), earRX:Math.round(ears._right.x), iX:Math.round(i.x), iW:Math.round(i.width)})"
 
 echo "-- 2: Switch to Pill mode: y=top-margin (6), :pill pseudo-class, ears hidden"
