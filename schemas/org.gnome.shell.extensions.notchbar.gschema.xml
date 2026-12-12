@@ -21,7 +21,7 @@
     </key>
     <key name="top-margin" type="i">
       <range min="0" max="64"/>
-      <default>6</default>
+      <default>38</default>
       <summary>Gap between the top of the screen and the island in pill mode, in pixels</summary>
     </key>
     <key name="task-threshold-sec" type="i">

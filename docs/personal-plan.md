@@ -230,6 +230,18 @@ readable in System tab.
   successfully in the live session. Visual theme check is manual
   (Shell Screenshot DBus is AccessDenied in the real session).
 
+### 2026-12-12 — Pill position: below the panel (top-margin 38)
+
+Upstream design intends the island to replace the centre clock
+(`tweaks/topBar.js`: clock at top centre "exactly where the island is").
+For this bar that is wrong permanently; `auto-hide-idle` already kept
+the clock visible at rest, but activities at `top-margin=6` still
+covered it transiently. Material-Gnome panel is 30px tall (+2px top
+margin), so fork pill default is now `top-margin=38`: the pill floats
+just below the panel and never covers the centre clock. Tradeoff: it
+briefly overlays window tops instead. Live dconf set to 38 and demoed
+(task + peek); schema default updated to match.
+
 ## Open decisions
 
 - D1 `notification-peek`: off (stock banners, recommended for trial) vs on.
