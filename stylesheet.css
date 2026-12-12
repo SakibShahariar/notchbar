@@ -1,16 +1,16 @@
-/* Fork theme (Sakib, 2026-12-12): Material surface_container island.
-   Text colour tiers on #1e2020 (WCAG contrast on surface / on a 7% card):
-     primary    #e3e2e2 (on_surface)        12.7:1
-     strong     rgba(227, 226, 226, 0.85)   ~9.5:1   headers, icons
-     secondary  rgba(227, 226, 226, 0.65)   ~6.1:1   artist, details, labels
-     tertiary   rgba(227, 226, 226, 0.58)   ~5.2:1   least important text; floor is 4.5:1
+/* Fork theme (Sakib, 2026-12-13): Material surface_container island.
+   Text colour tiers on #1f1f21 (WCAG contrast on surface / on a 7% card):
+     primary    #e4e2e4 (on_surface)        12.7:1
+     strong     rgba(228, 226, 228, 0.85)   ~9.5:1   headers, icons
+     secondary  rgba(228, 226, 228, 0.65)   ~6.1:1   artist, details, labels
+     tertiary   rgba(228, 226, 228, 0.58)   ~5.2:1   least important text; floor is 4.5:1
      disabled   0.3-0.4                    decorative icons and insensitive controls only
    Small text in activity views uses weight 500 or more (Apple HIG, Live Activities). */
 .di-island {
-    background-color: #1e2020;
+    background-color: #1f1f21;
     border-radius: 18px;
     /* A hairline edge so the pill still reads on dark wallpapers and windows. */
-    border: 1px solid #414848;
+    border: 1px solid #44474c;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     transition-duration: 280ms;
 }
@@ -30,7 +30,7 @@
 /* Expanded, it drops below the bar, so the hairline and shadow come back to lift it. */
 .di-island:notch:expanded {
     border-radius: 0 0 28px 28px;
-    border: 1px solid #414848;
+    border: 1px solid #44474c;
     border-top-width: 0;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
 }
@@ -51,7 +51,7 @@
 
 /* Right-click pin: a brighter ring so it's clear the island won't close on its own. */
 .di-island:pinned {
-    border-color: rgba(227, 226, 226, 0.32);
+    border-color: rgba(228, 226, 228, 0.32);
 }
 
 .di-island-secondary {
@@ -59,12 +59,12 @@
 }
 
 .di-island-secondary:hover {
-    border-color: rgba(227, 226, 226, 0.24);
+    border-color: rgba(228, 226, 228, 0.24);
 }
 
 .di-island-secondary-content {
     padding: 0;
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-notch-ear {
@@ -129,7 +129,7 @@
 
 .di-island-blob {
     /* Overridden from islandFx.js (glowAlpha); 0.31 is what it gives the default blue. */
-    background-gradient-start: rgba(172, 205, 206, 0.31);
+    background-gradient-start: rgba(185, 199, 225, 0.31);
 }
 
 .di-island-shine-halo {
@@ -137,7 +137,7 @@
 }
 
 .di-island-shine-core {
-    background-gradient-start: rgba(227, 226, 226, 0.85);
+    background-gradient-start: rgba(228, 226, 228, 0.85);
 }
 
 .di-island-fx-fade {
@@ -145,13 +145,13 @@
 }
 
 .di-island-fx-fade-left {
-    background-gradient-start: #1e2020;
+    background-gradient-start: #1f1f21;
     background-gradient-end: rgba(0, 0, 0, 0);
 }
 
 .di-island-fx-fade-right {
     background-gradient-start: rgba(0, 0, 0, 0);
-    background-gradient-end: #1e2020;
+    background-gradient-end: #1f1f21;
 }
 
 .di-island-dots {
@@ -171,11 +171,11 @@
 }
 
 .di-island-dot-hit:hover .di-island-dot {
-    background-color: rgba(227, 226, 226, 0.6);
+    background-color: rgba(228, 226, 228, 0.6);
 }
 
 .di-island-page-arrow {
-    color: rgba(227, 226, 226, 0.58);
+    color: rgba(228, 226, 228, 0.58);
     font-size: 13px;
     font-weight: 600;
     padding: 0 6px;
@@ -185,26 +185,26 @@
 }
 
 .di-island-page-arrow:hover {
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.1);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.1);
 }
 
 .di-island-dot {
     width: 5px;
     height: 5px;
     border-radius: 3px;
-    background-color: rgba(227, 226, 226, 0.28);
+    background-color: rgba(228, 226, 228, 0.28);
     transition-duration: 200ms;
 }
 
 .di-island-dot:active {
     width: 14px;
-    background-color: rgba(227, 226, 226, 0.9);
+    background-color: rgba(228, 226, 228, 0.9);
 }
 
 .di-island-content {
     padding: 0 12px;
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-visualizer {
@@ -224,12 +224,12 @@
 
 .di-media-compact-art {
     border-radius: 5px;
-    background-color: rgba(227, 226, 226, 0.08);
+    background-color: rgba(228, 226, 228, 0.08);
 }
 
 .di-media-badge-art {
     border-radius: 999px;
-    background-color: rgba(227, 226, 226, 0.08);
+    background-color: rgba(228, 226, 228, 0.08);
 }
 
 .di-media {
@@ -243,11 +243,11 @@
 
 .di-media-art {
     border-radius: 10px;
-    background-color: rgba(227, 226, 226, 0.08);
+    background-color: rgba(228, 226, 228, 0.08);
 }
 
 .di-media-art-fallback {
-    color: rgba(227, 226, 226, 0.58);
+    color: rgba(228, 226, 228, 0.58);
 }
 
 .di-media-info {
@@ -255,14 +255,14 @@
 }
 
 .di-media-title {
-    color: #e3e2e2;
+    color: #e4e2e4;
     font-size: 14px;
     font-weight: 700;
 }
 
 .di-media-artist {
     font-weight: 500;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     font-size: 12px;
 }
 
@@ -271,33 +271,33 @@
 }
 
 .di-media-player {
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     font-size: 10px;
     padding: 2px 7px;
     border-radius: 999px;
-    background-color: rgba(227, 226, 226, 0.12);
+    background-color: rgba(228, 226, 228, 0.12);
     max-width: 72px;
 }
 
 .di-media-player:hover {
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.2);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.2);
 }
 
 .di-media-dash-btn {
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     padding: 4px;
     border-radius: 999px;
     transition-duration: 150ms;
 }
 
 .di-media-dash-btn:hover {
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.14);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.14);
 }
 
 .di-media-dash-btn:active {
-    background-color: rgba(227, 226, 226, 0.22);
+    background-color: rgba(228, 226, 228, 0.22);
 }
 
 .di-media-progress-row {
@@ -306,7 +306,7 @@
 
 .di-media-time {
     font-weight: 500;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     font-size: 11px;
     font-feature-settings: "tnum";
     min-width: 3.1em;
@@ -319,7 +319,7 @@
 .di-media-progress {
     height: 4px;
     border-radius: 2px;
-    background-color: rgba(227, 226, 226, 0.22);
+    background-color: rgba(228, 226, 228, 0.22);
     transition-duration: 120ms;
 }
 
@@ -330,7 +330,7 @@
 
 .di-media-progress-fill {
     border-radius: 3px;
-    background-color: #e3e2e2;
+    background-color: #e4e2e4;
 }
 
 .di-media-controls {
@@ -338,22 +338,22 @@
 }
 
 .di-media-button {
-    color: #e3e2e2;
+    color: #e4e2e4;
     padding: 3px;
     border-radius: 999px;
     transition-duration: 150ms;
 }
 
 .di-media-button:hover {
-    background-color: rgba(227, 226, 226, 0.12);
+    background-color: rgba(228, 226, 228, 0.12);
 }
 
 .di-media-button:active {
-    background-color: rgba(227, 226, 226, 0.2);
+    background-color: rgba(228, 226, 228, 0.2);
 }
 
 .di-media-button:insensitive {
-    color: rgba(227, 226, 226, 0.3);
+    color: rgba(228, 226, 228, 0.3);
 }
 
 .di-osd {
@@ -361,18 +361,18 @@
 }
 
 .di-osd-icon {
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-osd-bar {
     height: 6px;
     border-radius: 3px;
-    background-color: rgba(227, 226, 226, 0.2);
+    background-color: rgba(228, 226, 228, 0.2);
 }
 
 .di-osd-fill {
     border-radius: 3px;
-    background-color: #e3e2e2;
+    background-color: #e4e2e4;
 }
 
 .di-osd-fill-over {
@@ -412,7 +412,7 @@
 
 .di-task-detail {
     font-weight: 500;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     font-size: 0.9em;
     font-feature-settings: "tnum";
 }
@@ -420,12 +420,12 @@
 .di-task-progress {
     height: 3px;
     border-radius: 2px;
-    background-color: rgba(227, 226, 226, 0.2);
+    background-color: rgba(228, 226, 228, 0.2);
 }
 
 .di-task-progress-fill {
     border-radius: 2px;
-    background-color: #e3e2e2;
+    background-color: #e4e2e4;
 }
 
 .di-task-success .di-task-status {
@@ -464,7 +464,7 @@
 
 .di-voice-detail {
     font-weight: 500;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     font-size: 0.9em;
     font-feature-settings: "tnum";
 }
@@ -479,7 +479,7 @@
 
 .di-otp-origin {
     font-weight: 500;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     font-size: 0.85em;
 }
 
@@ -491,7 +491,7 @@
 }
 
 .di-otp-copy:hover {
-    background-color: rgba(227, 226, 226, 0.12);
+    background-color: rgba(228, 226, 228, 0.12);
 }
 
 .di-otp-copy-box {
@@ -503,11 +503,11 @@
     font-size: 1.6em;
     font-weight: bold;
     letter-spacing: 3px;
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-otp-copy-icon {
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 .di-otp:copied .di-otp-copy-icon {
@@ -515,13 +515,13 @@
 }
 
 .di-otp-close {
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     border-radius: 999px;
     padding: 4px;
 }
 
 .di-otp-close:hover {
-    background-color: rgba(227, 226, 226, 0.15);
+    background-color: rgba(228, 226, 228, 0.15);
 }
 
 .di-alert {
@@ -529,7 +529,7 @@
 }
 
 .di-alert-icon {
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-alert-title {
@@ -539,7 +539,7 @@
 
 .di-alert-detail {
     font-weight: 500;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     font-size: 11px;
     font-feature-settings: "tnum";
 }
@@ -552,7 +552,7 @@
     color: #ff9f0a;
 }
 
-/* Dashboard (idle pill and tabbed panel). Accent #accdce; keep in step with ui/views/dashboard/graph.js. */
+/* Dashboard (idle pill and tabbed panel). Accent #b9c7e1; keep in step with ui/views/dashboard/graph.js. */
 .di-dash-compact {
     spacing: 10px;
     font-feature-settings: "tnum";
@@ -570,7 +570,7 @@
 .di-dash-compact-value {
     font-size: 11px;
     font-weight: 600;
-    color: rgba(227, 226, 226, 0.85);
+    color: rgba(228, 226, 228, 0.85);
     min-width: 2.4em;
     text-align: right;
 }
@@ -584,7 +584,7 @@
 .di-dash-tabs {
     padding: 3px;
     border-radius: 999px;
-    background-color: rgba(227, 226, 226, 0.09);
+    background-color: rgba(228, 226, 228, 0.09);
 }
 
 .di-dash-tabs-row {
@@ -596,17 +596,17 @@
 .di-dash-tab {
     padding: 5px 10px;
     border-radius: 999px;
-    color: #e3e2e2;
+    color: #e4e2e4;
     transition-duration: 150ms;
 }
 
 .di-dash-tab:hover {
-    background-color: rgba(227, 226, 226, 0.07);
+    background-color: rgba(228, 226, 228, 0.07);
 }
 
 .di-dash-tab:checked,
 .di-dash-tab:checked:hover {
-    background-color: rgba(227, 226, 226, 0.18);
+    background-color: rgba(228, 226, 228, 0.18);
 }
 
 .di-dash-tab-box {
@@ -629,7 +629,7 @@
     padding: 0 3px;
     border-radius: 999px;
     text-align: center;
-    color: #e3e2e2;
+    color: #e4e2e4;
     background-color: #ff453a;
 }
 
@@ -639,7 +639,7 @@
 
 .di-dash-tray-row {
     padding-top: 6px;
-    border-top: 1px solid rgba(227, 226, 226, 0.1);
+    border-top: 1px solid rgba(228, 226, 228, 0.1);
 }
 
 .di-dash-tray {
@@ -647,20 +647,20 @@
 }
 
 .di-dash-dim {
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     font-size: 0.88em;
 }
 
 .di-dash-button {
     padding: 3px 12px;
     border-radius: 999px;
-    color: #e3e2e2;
+    color: #e4e2e4;
     font-size: 0.88em;
-    background-color: rgba(227, 226, 226, 0.12);
+    background-color: rgba(228, 226, 228, 0.12);
 }
 
 .di-dash-button:hover {
-    background-color: rgba(227, 226, 226, 0.22);
+    background-color: rgba(228, 226, 228, 0.22);
 }
 
 /* Calendar */
@@ -679,12 +679,12 @@
 }
 
 .di-dash-date {
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 .di-dash-today-idle {
-    color: rgba(227, 226, 226, 0.35);
-    background-color: rgba(227, 226, 226, 0.06);
+    color: rgba(228, 226, 228, 0.35);
+    background-color: rgba(228, 226, 228, 0.06);
 }
 
 .di-dash-month {
@@ -703,14 +703,14 @@
 }
 
 .di-dash-nav {
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     padding: 3px 8px;
     border-radius: 999px;
 }
 
 .di-dash-nav:hover {
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.15);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.15);
 }
 
 .di-dash-week {
@@ -728,39 +728,39 @@
 
 .di-dash-day {
     border: 1px solid transparent;
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-dash-day:hover {
-    background-color: rgba(227, 226, 226, 0.14);
+    background-color: rgba(228, 226, 228, 0.14);
 }
 
 .di-dash-day:focus {
-    border-color: rgba(227, 226, 226, 0.6);
+    border-color: rgba(228, 226, 228, 0.6);
 }
 
 .di-dash-weekday {
-    color: rgba(227, 226, 226, 0.58);
+    color: rgba(228, 226, 228, 0.58);
     font-size: 0.8em;
     font-weight: bold;
     height: 20px;
 }
 
 .di-dash-day-other {
-    color: rgba(227, 226, 226, 0.58);
+    color: rgba(228, 226, 228, 0.58);
 }
 
-/* Today is a ring; the picked day is filled. On-primary on the accent: #153536 on #accdce is 7.7:1 (same as .di-dash-timer-start); light text on it would be only 1.3:1. */
+/* Today is a ring; the picked day is filled. On-primary on the accent: #243145 on #b9c7e1 is 7.7:1 (same as .di-dash-timer-start); light text on it would be only 1.3:1. */
 .di-dash-day-today {
-    border-color: #accdce;
+    border-color: #b9c7e1;
     font-weight: bold;
 }
 
 .di-dash-day-selected,
 .di-dash-day-selected:hover {
-    color: #153536;
+    color: #243145;
     font-weight: bold;
-    background-color: #accdce;
+    background-color: #b9c7e1;
 }
 
 .di-dash-dot {
@@ -768,11 +768,11 @@
     height: 3px;
     margin-bottom: 1px;
     border-radius: 2px;
-    background-color: rgba(227, 226, 226, 0.75);
+    background-color: rgba(228, 226, 228, 0.75);
 }
 
 .di-dash-day-selected .di-dash-dot {
-    background-color: #153536;
+    background-color: #243145;
 }
 
 /* Agenda */
@@ -784,7 +784,7 @@
 .di-dash-agenda-head {
     font-weight: bold;
     font-size: 0.9em;
-    color: rgba(227, 226, 226, 0.75);
+    color: rgba(228, 226, 228, 0.75);
 }
 
 .di-dash-agenda-add {
@@ -796,28 +796,28 @@
     padding: 3px 8px;
     border-radius: 8px;
     font-size: 0.9em;
-    color: #e3e2e2;
-    caret-color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.1);
+    color: #e4e2e4;
+    caret-color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.1);
     border: 1px solid transparent;
 }
 
 .di-dash-agenda-entry:focus {
-    border-color: #accdce;
+    border-color: #b9c7e1;
 }
 
 .di-dash-agenda-entry StLabel.hint-text {
-    color: rgba(227, 226, 226, 0.45);
+    color: rgba(228, 226, 228, 0.45);
 }
 
 .di-dash-agenda-preview {
     font-size: 0.8em;
-    color: #accdce;
+    color: #b9c7e1;
 }
 
 .di-dash-agenda-empty {
     font-size: 0.85em;
-    color: rgba(227, 226, 226, 0.4);
+    color: rgba(228, 226, 228, 0.4);
     padding: 4px 2px;
 }
 
@@ -828,7 +828,7 @@
 }
 
 .di-dash-ev-row:hover {
-    background-color: rgba(227, 226, 226, 0.07);
+    background-color: rgba(228, 226, 228, 0.07);
 }
 
 .di-dash-ev-dot {
@@ -842,7 +842,7 @@
 }
 
 .di-dash-ev-desktop {
-    background-color: #accdce;
+    background-color: #b9c7e1;
 }
 
 .di-dash-ev-title {
@@ -851,35 +851,35 @@
 
 .di-dash-ev-time {
     font-size: 0.8em;
-    color: rgba(227, 226, 226, 0.6);
+    color: rgba(228, 226, 228, 0.6);
 }
 
 .di-dash-ev-done .di-dash-ev-title,
 .di-dash-ev-done .di-dash-ev-time {
-    color: rgba(227, 226, 226, 0.35);
+    color: rgba(228, 226, 228, 0.35);
 }
 
 .di-dash-ev-done .di-dash-ev-dot {
-    background-color: rgba(227, 226, 226, 0.3);
+    background-color: rgba(228, 226, 228, 0.3);
 }
 
 .di-dash-ev-del {
     padding: 1px 3px;
     border-radius: 999px;
-    color: rgba(227, 226, 226, 0.6);
+    color: rgba(228, 226, 228, 0.6);
 }
 
 .di-dash-ev-del:hover,
 .di-dash-ev-del:focus {
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.18);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.18);
 }
 
 /* World clocks */
 .di-dash-world {
     spacing: 8px;
     padding-top: 4px;
-    border-top: 1px solid rgba(227, 226, 226, 0.1);
+    border-top: 1px solid rgba(228, 226, 228, 0.1);
 }
 
 .di-dash-world-city {
@@ -889,7 +889,7 @@
 .di-dash-world-name,
 .di-dash-world-meta {
     font-size: 0.72em;
-    color: rgba(227, 226, 226, 0.55);
+    color: rgba(228, 226, 228, 0.55);
 }
 
 .di-dash-world-time {
@@ -924,7 +924,7 @@
 }
 
 .di-dash-net-down {
-    color: #accdce;
+    color: #b9c7e1;
 }
 
 .di-dash-net-up {
@@ -933,7 +933,7 @@
 
 .di-dash-graph {
     border-radius: 6px;
-    background-color: rgba(227, 226, 226, 0.05);
+    background-color: rgba(228, 226, 228, 0.05);
 }
 
 /* Labelled bars with a value (Copyright (C) 2026 zickrian,
@@ -946,7 +946,7 @@
     min-width: 2.8em;
     font-size: 0.88em;
     font-weight: 600;
-    color: rgba(227, 226, 226, 0.9);
+    color: rgba(228, 226, 228, 0.9);
 }
 
 .di-dash-meter-value {
@@ -959,12 +959,12 @@
 .di-dash-bar {
     height: 5px;
     border-radius: 3px;
-    background-color: rgba(227, 226, 226, 0.12);
+    background-color: rgba(228, 226, 228, 0.12);
 }
 
 .di-dash-bar-fill {
     border-radius: 3px;
-    background-color: #accdce;
+    background-color: #b9c7e1;
 }
 
 .di-dash-bar-warn {
@@ -990,12 +990,12 @@
 }
 
 .di-dash-proc-head {
-    color: rgba(227, 226, 226, 0.58);
+    color: rgba(228, 226, 228, 0.58);
     font-size: 0.9em;
 }
 
 .di-dash-proc-name {
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-dash-proc-cpu {
@@ -1006,7 +1006,7 @@
 .di-dash-proc-mem {
     min-width: 5em;
     text-align: right;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 /* Notifications */
@@ -1029,7 +1029,7 @@
 }
 
 .di-dash-dnd:hover {
-    background-color: rgba(227, 226, 226, 0.1);
+    background-color: rgba(228, 226, 228, 0.1);
 }
 
 .di-dash-dnd-box {
@@ -1038,7 +1038,7 @@
 
 .di-dash-dnd-label {
     font-size: 0.88em;
-    color: rgba(227, 226, 226, 0.85);
+    color: rgba(228, 226, 228, 0.85);
 }
 
 /* iOS/macOS-style switch. St sizes are content-box: 30x16 content + 2px padding = 34x20.
@@ -1048,24 +1048,24 @@
     height: 16px;
     padding: 2px;
     border-radius: 10px;
-    background-color: rgba(227, 226, 226, 0.24);
+    background-color: rgba(228, 226, 228, 0.24);
     transition-duration: 200ms;
 }
 
 .di-dash-dnd:hover .di-dash-switch {
-    background-color: rgba(227, 226, 226, 0.32);
+    background-color: rgba(228, 226, 228, 0.32);
 }
 
 .di-dash-switch:checked,
 .di-dash-dnd:hover .di-dash-switch:checked {
-    background-color: #2d4c4d;
+    background-color: #0f1d30;
 }
 
 .di-dash-switch-knob {
     width: 16px;
     height: 16px;
     border-radius: 8px;
-    background-color: #e3e2e2;
+    background-color: #e4e2e4;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
@@ -1077,7 +1077,7 @@
 .di-dash-notif {
     spacing: 2px;
     border-radius: 14px;
-    background-color: rgba(227, 226, 226, 0.07);
+    background-color: rgba(228, 226, 228, 0.07);
 }
 
 .di-dash-notif-main {
@@ -1086,7 +1086,7 @@
 }
 
 .di-dash-notif-main:hover {
-    background-color: rgba(227, 226, 226, 0.07);
+    background-color: rgba(228, 226, 228, 0.07);
 }
 
 .di-dash-notif-content {
@@ -1095,7 +1095,7 @@
 }
 
 .di-dash-notif-icon {
-    color: rgba(227, 226, 226, 0.85);
+    color: rgba(228, 226, 228, 0.85);
 }
 
 .di-dash-notif-text {
@@ -1104,7 +1104,7 @@
 
 .di-dash-notif-app {
     font-size: 0.8em;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 .di-dash-notif-title {
@@ -1113,7 +1113,7 @@
 
 .di-dash-notif-body {
     font-size: 0.88em;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     max-height: 2.7em;
 }
 
@@ -1122,12 +1122,12 @@
     padding: 4px;
     height: 12px;
     border-radius: 999px;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 .di-dash-notif-close:hover {
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.18);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.18);
 }
 
 .di-dash-empty {
@@ -1136,17 +1136,17 @@
 }
 
 .di-dash-empty-icon {
-    color: rgba(227, 226, 226, 0.3);
+    color: rgba(228, 226, 228, 0.3);
 }
 
 .di-dash-empty-text {
-    color: rgba(227, 226, 226, 0.58);
+    color: rgba(228, 226, 228, 0.58);
 }
 
 /* Top-bar indicators moved into the dashboard tray row lose GNOME's #panel rules,
    so give them the island's look here. */
 .di-dash-tray .panel-button {
-    color: #e3e2e2;
+    color: #e4e2e4;
     padding: 3px 10px;
     border-radius: 999px;
     font-size: 0.9em;
@@ -1155,7 +1155,7 @@
 .di-dash-tray .panel-button:hover,
 .di-dash-tray .panel-button:active,
 .di-dash-tray .panel-button:checked {
-    background-color: rgba(227, 226, 226, 0.14);
+    background-color: rgba(228, 226, 228, 0.14);
 }
 
 .di-dash-tray .panel-button .system-status-icon {
@@ -1180,13 +1180,13 @@
     icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
-/* Solid surface_container, the same #1e2020 as the notch, so bar and notch read as one strip. */
+/* Solid surface_container, the same #1f1f21 as the notch, so bar and notch read as one strip. */
 #panel.di-topbar-glass,
 #panel.di-topbar-glass:overview {
-    background-color: #1e2020;
+    background-color: #1f1f21;
     /* Same 1px as the transparent state (there it is transparent), so the bar never changes
        height when a window is maximized and the work area doesn't shift. */
-    border-bottom: 1px solid #1e2020;
+    border-bottom: 1px solid #1f1f21;
     box-shadow: none;
 }
 
@@ -1218,7 +1218,7 @@
     border-radius: 7px;
     background-color: transparent;
     box-shadow: none;
-    color: rgba(227, 226, 226, 0.94);
+    color: rgba(228, 226, 228, 0.94);
     transition-duration: 150ms;
 }
 
@@ -1230,7 +1230,7 @@
 #panel.di-topbar-panel .panel-button.di-topbar-right-clean:focus,
 #panel.di-topbar-panel .panel-button.di-topbar-right-clean:active,
 #panel.di-topbar-panel .panel-button.di-topbar-right-clean:checked {
-    background-color: rgba(227, 226, 226, 0.14);
+    background-color: rgba(228, 226, 228, 0.14);
     border-radius: 7px;
     box-shadow: none;
 }
@@ -1239,21 +1239,21 @@
 #panel.di-topbar-panel .di-topbar-right-clean .panel-status-indicators-box,
 #panel.di-topbar-panel .di-topbar-right-clean .panel-status-menu-box {
     spacing: 10px;
-    color: rgba(227, 226, 226, 0.94);
+    color: rgba(228, 226, 228, 0.94);
 }
 
 #panel.di-topbar-panel .di-topbar-right-clean .panel-button .system-status-icon {
     icon-size: 15px;
     padding: 0;
     margin: 0;
-    color: rgba(227, 226, 226, 0.94);
+    color: rgba(228, 226, 228, 0.94);
 }
 
 #panel.di-topbar-panel .di-topbar-right-clean .panel-status-indicators-box StLabel,
 #panel.di-topbar-panel .di-topbar-right-clean .power-status StLabel {
     font-size: 12px;
     font-weight: 600;
-    color: rgba(227, 226, 226, 0.94);
+    color: rgba(228, 226, 228, 0.94);
 }
 
 #panel.di-topbar-panel .di-topbar-right-clean .panel-button.screen-recording-indicator {
@@ -1332,7 +1332,7 @@
 #panel.di-topbar-panel.di-topbar-light .panel-button.screen-sharing-indicator,
 #panel.di-topbar-panel.di-topbar-light .panel-button.screen-recording-indicator .system-status-icon,
 #panel.di-topbar-panel.di-topbar-light .panel-button.screen-sharing-indicator .system-status-icon {
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 /* Timer & Pomodoro */
@@ -1362,30 +1362,30 @@
     font-size: 20px;
     font-weight: 700;
     font-feature-settings: "tnum";
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-timer-label {
     font-weight: 500;
     font-size: 11px;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 .di-timer-close {
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     border-radius: 999px;
     padding: 4px;
 }
 
 .di-timer-close:hover {
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.15);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.15);
 }
 
 .di-timer-bar {
     height: 4px;
     border-radius: 2px;
-    background-color: rgba(227, 226, 226, 0.2);
+    background-color: rgba(228, 226, 228, 0.2);
 }
 
 .di-timer-bar-fill {
@@ -1394,7 +1394,7 @@
 }
 
 .di-timer-paused .di-timer-bar-fill {
-    background-color: rgba(227, 226, 226, 0.58);
+    background-color: rgba(228, 226, 228, 0.58);
 }
 
 .di-timer-controls {
@@ -1406,17 +1406,17 @@
     border-radius: 999px;
     font-size: 11px;
     font-weight: 600;
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.12);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.12);
     transition-duration: 150ms;
 }
 
 .di-timer-btn:hover {
-    background-color: rgba(227, 226, 226, 0.22);
+    background-color: rgba(228, 226, 228, 0.22);
 }
 
 .di-timer-btn:active {
-    background-color: rgba(227, 226, 226, 0.3);
+    background-color: rgba(228, 226, 228, 0.3);
 }
 
 .di-timer-finished {
@@ -1425,7 +1425,7 @@
 }
 
 .di-timer-finished:hover {
-    background-color: rgba(227, 226, 226, 0.08);
+    background-color: rgba(228, 226, 228, 0.08);
 }
 
 .di-timer-finished-box {
@@ -1439,7 +1439,7 @@
 .di-timer-done-text {
     font-size: 13px;
     font-weight: 600;
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 /* Dashboard Timer Tab */
@@ -1452,14 +1452,14 @@
     spacing: 12px;
     padding: 10px 14px;
     border-radius: 14px;
-    background-color: rgba(227, 226, 226, 0.07);
+    background-color: rgba(228, 226, 228, 0.07);
 }
 
 .di-dash-timer-clock {
     font-size: 26px;
     font-weight: 700;
     font-feature-settings: "tnum";
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-dash-timer-controls {
@@ -1469,7 +1469,7 @@
 .di-dash-timer-section {
     font-size: 11px;
     font-weight: 600;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
     padding-top: 2px;
 }
 
@@ -1482,13 +1482,13 @@
     border-radius: 12px;
     font-size: 12px;
     font-weight: 600;
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.1);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.1);
     transition-duration: 150ms;
 }
 
 .di-dash-timer-preset:hover {
-    background-color: rgba(227, 226, 226, 0.2);
+    background-color: rgba(228, 226, 228, 0.2);
 }
 
 .di-dash-timer-custom {
@@ -1504,13 +1504,13 @@
 }
 
 .di-dash-timer-start {
-    background-color: #accdce;
-    color: #153536;
+    background-color: #b9c7e1;
+    color: #243145;
     font-weight: 700;
 }
 
 .di-dash-timer-start:hover {
-    background-color: #c7e9ea;
+    background-color: #d5e3fd;
 }
 
 /* File Drop Shelf */
@@ -1526,42 +1526,42 @@
 .di-shelf-title {
     font-size: 12px;
     font-weight: 600;
-    color: rgba(227, 226, 226, 0.85);
+    color: rgba(228, 226, 228, 0.85);
 }
 
 .di-shelf-clear {
     padding: 3px 12px;
     border-radius: 999px;
-    color: #e3e2e2;
+    color: #e4e2e4;
     font-size: 11px;
-    background-color: rgba(227, 226, 226, 0.12);
+    background-color: rgba(228, 226, 228, 0.12);
 }
 
 .di-shelf-clear:hover {
-    background-color: rgba(227, 226, 226, 0.22);
+    background-color: rgba(228, 226, 228, 0.22);
 }
 
 .di-shelf-empty {
     spacing: 8px;
     padding: 28px 16px;
     border-radius: 14px;
-    border: 1px solid rgba(227, 226, 226, 0.16);
-    background-color: rgba(227, 226, 226, 0.04);
+    border: 1px solid rgba(228, 226, 228, 0.16);
+    background-color: rgba(228, 226, 228, 0.04);
 }
 
 .di-shelf-dragover .di-shelf-empty,
 .di-shelf-dragover .di-shelf-scroll {
-    border: 1px solid #accdce;
-    background-color: rgba(172, 205, 206, 0.12);
+    border: 1px solid #b9c7e1;
+    background-color: rgba(185, 199, 225, 0.12);
 }
 
 .di-shelf-empty-icon {
-    color: rgba(227, 226, 226, 0.4);
+    color: rgba(228, 226, 228, 0.4);
 }
 
 .di-shelf-empty-text {
     font-size: 12px;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 .di-shelf-scroll {
@@ -1576,7 +1576,7 @@
 .di-shelf-item {
     spacing: 4px;
     border-radius: 12px;
-    background-color: rgba(227, 226, 226, 0.07);
+    background-color: rgba(228, 226, 228, 0.07);
     padding-right: 4px;
 }
 
@@ -1586,7 +1586,7 @@
 }
 
 .di-shelf-item-main:hover {
-    background-color: rgba(227, 226, 226, 0.08);
+    background-color: rgba(228, 226, 228, 0.08);
 }
 
 .di-shelf-item-content {
@@ -1595,37 +1595,37 @@
 }
 
 .di-shelf-item-icon {
-    color: rgba(227, 226, 226, 0.85);
+    color: rgba(228, 226, 228, 0.85);
 }
 
 .di-shelf-item-name {
     font-size: 12px;
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-shelf-item-btn,
 .di-shelf-item-close {
     padding: 4px;
     border-radius: 999px;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 .di-shelf-item-btn:hover,
 .di-shelf-item-close:hover {
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.16);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.16);
 }
 
 .di-shelf-pill {
     padding: 3px 10px;
     border-radius: 999px;
-    color: #e3e2e2;
+    color: #e4e2e4;
     font-size: 11px;
-    background-color: rgba(227, 226, 226, 0.10);
+    background-color: rgba(228, 226, 228, 0.10);
 }
 
 .di-shelf-pill:hover {
-    background-color: rgba(227, 226, 226, 0.22);
+    background-color: rgba(228, 226, 228, 0.22);
 }
 
 .di-shelf-pill-icon {
@@ -1633,7 +1633,7 @@
 }
 
 .di-shelf-pill-active {
-    background-color: rgba(172, 205, 206, 0.35);
+    background-color: rgba(185, 199, 225, 0.35);
 }
 
 .di-shelf-pill-content {
@@ -1656,7 +1656,7 @@
 }
 
 .di-notif-banner-main:hover {
-    background-color: rgba(227, 226, 226, 0.07);
+    background-color: rgba(228, 226, 228, 0.07);
 }
 
 .di-notif-banner-content {
@@ -1665,7 +1665,7 @@
 }
 
 .di-notif-banner-icon {
-    color: rgba(227, 226, 226, 0.85);
+    color: rgba(228, 226, 228, 0.85);
 }
 
 .di-notif-banner-text {
@@ -1675,31 +1675,31 @@
 .di-notif-banner-app {
     font-weight: 500;
     font-size: 11px;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 .di-notif-banner-title {
     font-size: 13px;
     font-weight: 600;
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-notif-banner-body {
     font-weight: 500;
     font-size: 11px;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 .di-notif-banner-close {
     margin-top: 4px;
     padding: 4px;
     border-radius: 999px;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 .di-notif-banner-close:hover {
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.18);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.18);
 }
 
 /* Mascot bot (ui/views/mascotBot.js) in the idle pill. */
@@ -1710,7 +1710,7 @@
 }
 
 .di-mascot:hover {
-    background-color: rgba(227, 226, 226, 0.08);
+    background-color: rgba(228, 226, 228, 0.08);
 }
 
 /* Weather pill in the Calendar tab. */
@@ -1719,11 +1719,11 @@
     padding: 3px 10px;
     margin: 6px 0;
     border-radius: 999px;
-    background-color: rgba(227, 226, 226, 0.08);
+    background-color: rgba(228, 226, 228, 0.08);
 }
 
 .di-dash-weather-icon {
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-dash-weather-temp {
@@ -1733,14 +1733,14 @@
 
 .di-dash-weather-info {
     font-size: 0.85em;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 /* Shared header label for the AI, Clipboard and Notes tabs. */
 .di-dash-section-title {
     font-weight: bold;
     font-size: 0.95em;
-    color: rgba(227, 226, 226, 0.85);
+    color: rgba(228, 226, 228, 0.85);
 }
 
 .di-dash-clips,
@@ -1759,7 +1759,7 @@
 
 .di-dash-clip-time {
     font-size: 0.75em;
-    color: rgba(227, 226, 226, 0.58);
+    color: rgba(228, 226, 228, 0.58);
 }
 
 .di-dash-clip-thumb {
@@ -1775,40 +1775,40 @@
 .di-dash-ai-entry {
     border-radius: 12px;
     padding: 8px 10px;
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.07);
-    border: 1px solid rgba(227, 226, 226, 0.1);
-    caret-color: #e3e2e2;
-    selected-color: #153536;
-    selection-background-color: rgba(172, 205, 206, 0.85);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.07);
+    border: 1px solid rgba(228, 226, 228, 0.1);
+    caret-color: #e4e2e4;
+    selected-color: #243145;
+    selection-background-color: rgba(185, 199, 225, 0.85);
 }
 
 .di-dash-notes-entry:focus,
 .di-dash-ai-entry:focus {
-    border-color: rgba(227, 226, 226, 0.35);
+    border-color: rgba(228, 226, 228, 0.35);
 }
 
 .di-dash-ai-backend {
     padding: 2px 10px;
     border-radius: 999px;
     font-size: 0.85em;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 .di-dash-ai-backend:hover {
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.08);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.08);
 }
 
 .di-dash-ai-backend:checked {
-    color: #153536;
-    background-color: #accdce;
+    color: #243145;
+    background-color: #b9c7e1;
     font-weight: bold;
 }
 
 .di-dash-ai-status {
     font-size: 0.78em;
-    color: rgba(227, 226, 226, 0.58);
+    color: rgba(228, 226, 228, 0.58);
 }
 
 .di-dash-ai-web {
@@ -1830,7 +1830,7 @@
 }
 
 .di-dash-ai-reply:pending {
-    color: rgba(227, 226, 226, 0.58);
+    color: rgba(228, 226, 228, 0.58);
 }
 
 /* Room for the page switcher (island.js) under the expanded content. */
@@ -1850,7 +1850,7 @@
 .di-dash-compact-date {
     font-size: 13px;
     font-weight: 500;
-    color: rgba(227, 226, 226, 0.65);
+    color: rgba(228, 226, 228, 0.65);
 }
 
 /* Island-style Quick Settings (tweak-island-quick-settings). Everything is scoped under
@@ -1861,10 +1861,10 @@
 .panel-menu.di-qs .quick-settings {
     padding: 16px !important;
     border-radius: 30px !important;
-    background-color: #1e2020 !important;
-    border: 1px solid rgba(227, 226, 226, 0.14) !important;
+    background-color: #1f1f21 !important;
+    border: 1px solid rgba(228, 226, 228, 0.14) !important;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-    color: #e3e2e2 !important;
+    color: #e4e2e4 !important;
 }
 
 .panel-menu.di-qs .quick-settings-grid {
@@ -1877,8 +1877,8 @@
 .panel-menu.di-qs .quick-toggle:focus,
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow,
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow:focus {
-    color: #e3e2e2 !important;
-    background-color: rgba(227, 226, 226, 0.08) !important;
+    color: #e4e2e4 !important;
+    background-color: rgba(228, 226, 228, 0.08) !important;
     box-shadow: none !important;
 }
 
@@ -1886,12 +1886,12 @@
 .panel-menu.di-qs .quick-toggle:focus:hover,
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow:hover,
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow:focus:hover {
-    background-color: rgba(227, 226, 226, 0.16) !important;
+    background-color: rgba(228, 226, 228, 0.16) !important;
 }
 
 .panel-menu.di-qs .quick-toggle:active,
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow:active {
-    background-color: rgba(227, 226, 226, 0.22) !important;
+    background-color: rgba(228, 226, 228, 0.22) !important;
 }
 
 .panel-menu.di-qs .quick-toggle:checked,
@@ -1900,8 +1900,8 @@
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow:checked,
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow:focus:checked,
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow:active:checked {
-    color: #153536 !important;
-    background-color: #accdce !important;
+    color: #243145 !important;
+    background-color: #b9c7e1 !important;
 }
 
 .panel-menu.di-qs .quick-toggle:hover:checked,
@@ -1909,8 +1909,8 @@
 .panel-menu.di-qs .quick-toggle:active:hover:checked,
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow:hover:checked,
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow:focus:hover:checked {
-    color: #153536 !important;
-    background-color: rgba(172, 205, 206, 0.86) !important;
+    color: #243145 !important;
+    background-color: rgba(185, 199, 225, 0.86) !important;
 }
 
 .panel-menu.di-qs .quick-toggle .quick-toggle-title {
@@ -1919,7 +1919,7 @@
 
 .panel-menu.di-qs .quick-toggle StBoxLayout > .quick-toggle-subtitle {
     font-size: 11px !important;
-    color: rgba(227, 226, 226, 0.6) !important;
+    color: rgba(228, 226, 228, 0.6) !important;
 }
 
 .panel-menu.di-qs .quick-toggle:checked StBoxLayout > .quick-toggle-subtitle {
@@ -1927,7 +1927,7 @@
 }
 
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow {
-    border-color: rgba(227, 226, 226, 0.12) !important;
+    border-color: rgba(228, 226, 228, 0.12) !important;
 }
 
 .panel-menu.di-qs .quick-menu-toggle .quick-toggle-arrow:checked {
@@ -1938,8 +1938,8 @@
    toggles also carry the generic .button class and must keep their white :checked. */
 .panel-menu.di-qs .quick-settings-system-item .icon-button,
 .panel-menu.di-qs .quick-settings-system-item .button {
-    color: #e3e2e2 !important;
-    background-color: rgba(227, 226, 226, 0.08) !important;
+    color: #e4e2e4 !important;
+    background-color: rgba(228, 226, 228, 0.08) !important;
     box-shadow: none !important;
 }
 
@@ -1947,18 +1947,18 @@
 .panel-menu.di-qs .quick-settings-system-item .icon-button:focus:hover,
 .panel-menu.di-qs .quick-settings-system-item .button:hover,
 .panel-menu.di-qs .quick-settings-system-item .button:focus:hover {
-    background-color: rgba(227, 226, 226, 0.16) !important;
+    background-color: rgba(228, 226, 228, 0.16) !important;
 }
 
 .panel-menu.di-qs .quick-settings-system-item .icon-button:active,
 .panel-menu.di-qs .quick-settings-system-item .button:active {
-    background-color: rgba(227, 226, 226, 0.22) !important;
+    background-color: rgba(228, 226, 228, 0.22) !important;
 }
 
 .panel-menu.di-qs .quick-settings-system-item .power-item,
 .panel-menu.di-qs .quick-settings-system-item .power-item:insensitive {
-    color: #e3e2e2 !important;
-    background-color: rgba(227, 226, 226, 0.08) !important;
+    color: #e4e2e4 !important;
+    background-color: rgba(228, 226, 228, 0.08) !important;
 }
 
 /* Sliders: white fill and handle on a faint track; icons stay flat. */
@@ -1969,40 +1969,40 @@
 
 .panel-menu.di-qs .quick-slider .icon-button:hover,
 .panel-menu.di-qs .quick-slider .icon-button:focus:hover {
-    background-color: rgba(227, 226, 226, 0.1) !important;
+    background-color: rgba(228, 226, 228, 0.1) !important;
 }
 
 .panel-menu.di-qs .quick-slider .slider-bin:focus,
 .panel-menu.di-qs .quick-slider .slider-bin:focus:hover {
-    background-color: rgba(227, 226, 226, 0.08) !important;
+    background-color: rgba(228, 226, 228, 0.08) !important;
     box-shadow: none !important;
 }
 
 .panel-menu.di-qs .slider {
-    color: #e3e2e2 !important;
+    color: #e4e2e4 !important;
     -barlevel-height: 4px !important;
-    -barlevel-background-color: rgba(227, 226, 226, 0.18) !important;
-    -barlevel-active-background-color: #accdce !important;
+    -barlevel-background-color: rgba(228, 226, 228, 0.18) !important;
+    -barlevel-active-background-color: #b9c7e1 !important;
     -barlevel-overdrive-color: #ff453a !important;
     -slider-handle-radius: 8px !important;
 }
 
 /* Sub-menus (Wi-Fi networks, Bluetooth devices, power modes). */
 .panel-menu.di-qs .quick-toggle-menu {
-    color: #e3e2e2 !important;
+    color: #e4e2e4 !important;
     background-color: #141414 !important;
-    border: 1px solid rgba(227, 226, 226, 0.1) !important;
+    border: 1px solid rgba(228, 226, 228, 0.1) !important;
     border-radius: 22px !important;
 }
 
 .panel-menu.di-qs .quick-toggle-menu .header .icon {
-    color: #e3e2e2 !important;
-    background-color: rgba(227, 226, 226, 0.12) !important;
+    color: #e4e2e4 !important;
+    background-color: rgba(228, 226, 228, 0.12) !important;
 }
 
 .panel-menu.di-qs .quick-toggle-menu .header .icon.active {
-    color: #153536 !important;
-    background-color: #accdce !important;
+    color: #243145 !important;
+    background-color: #b9c7e1 !important;
 }
 
 .panel-menu.di-qs .quick-toggle-menu .popup-menu-item {
@@ -2011,11 +2011,11 @@
 
 .panel-menu.di-qs .quick-toggle-menu .popup-menu-item:hover,
 .panel-menu.di-qs .quick-toggle-menu .popup-menu-item:focus {
-    background-color: rgba(227, 226, 226, 0.1) !important;
+    background-color: rgba(228, 226, 228, 0.1) !important;
 }
 
 .panel-menu.di-qs .quick-toggle-menu .popup-separator-menu-item .popup-separator-menu-item-separator {
-    background-color: rgba(227, 226, 226, 0.1) !important;
+    background-color: rgba(228, 226, 228, 0.1) !important;
 }
 
 /* Reminders tab. Copyright (C) 2026 zickrian,
@@ -2034,7 +2034,7 @@
 .di-reminders-empty {
     font-size: 0.95em;
     font-weight: bold;
-    color: rgba(227, 226, 226, 0.55);
+    color: rgba(228, 226, 228, 0.55);
     padding-top: 22px;
 }
 
@@ -2065,12 +2065,12 @@
     height: 10px;
     padding: 2.5px;
     border-radius: 99px;
-    border: 1.5px solid rgba(227, 226, 226, 0.4);
+    border: 1.5px solid rgba(228, 226, 228, 0.4);
     transition-duration: 160ms;
 }
 
 .di-reminder-check:hover {
-    border-color: rgba(227, 226, 226, 0.7);
+    border-color: rgba(228, 226, 228, 0.7);
 }
 
 .di-reminder-check:checked {
@@ -2078,7 +2078,7 @@
 }
 
 .di-reminder-check.di-reminder-faint {
-    border-color: rgba(227, 226, 226, 0.2);
+    border-color: rgba(228, 226, 228, 0.2);
 }
 
 .di-reminder-dot {
@@ -2093,17 +2093,17 @@
 
 .di-reminder-line {
     height: 1px;
-    background-color: rgba(227, 226, 226, 0.1);
+    background-color: rgba(228, 226, 228, 0.1);
 }
 
 .di-reminder-title {
     font-size: 0.95em;
-    color: #e3e2e2;
+    color: #e4e2e4;
     transition-duration: 200ms;
 }
 
 .di-reminder-title.di-reminder-done {
-    color: rgba(227, 226, 226, 0.58);
+    color: rgba(228, 226, 228, 0.58);
 }
 
 .di-reminder-limit {
@@ -2114,18 +2114,18 @@
 
 .di-reminder-strike {
     height: 1.5px;
-    background-color: rgba(227, 226, 226, 0.55);
+    background-color: rgba(228, 226, 228, 0.55);
 }
 
 .di-reminder-remove {
     padding: 3px;
     border-radius: 99px;
-    color: rgba(227, 226, 226, 0.6);
+    color: rgba(228, 226, 228, 0.6);
 }
 
 .di-reminder-remove:hover {
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.12);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.12);
 }
 
 /* Plain text field inside the row, not the boxed entry the other tabs use. */
@@ -2133,16 +2133,16 @@
 .di-reminder-field:focus {
     padding: 0;
     border: none;
-    color: #e3e2e2 !important;
+    color: #e4e2e4 !important;
     background-color: transparent !important;
     box-shadow: none !important;
-    caret-color: #e3e2e2;
-    selection-background-color: rgba(227, 226, 226, 0.28);
-    selected-color: #e3e2e2;
+    caret-color: #e4e2e4;
+    selection-background-color: rgba(228, 226, 228, 0.28);
+    selected-color: #e4e2e4;
 }
 
 .di-reminder-field StLabel.hint-text {
-    color: rgba(227, 226, 226, 0.55);
+    color: rgba(228, 226, 228, 0.55);
     margin-left: 0;
     padding-left: 0;
 }
@@ -2160,7 +2160,7 @@
 
 .di-dash-call-preview {
     border-radius: 14px;
-    background-color: rgba(227, 226, 226, 0.06);
+    background-color: rgba(228, 226, 228, 0.06);
 }
 
 .di-dash-call-side {
@@ -2174,7 +2174,7 @@
 .di-dash-call-name {
     font-size: 15px;
     font-weight: 700;
-    color: #e3e2e2;
+    color: #e4e2e4;
 }
 
 .di-dash-call-duration {
@@ -2192,19 +2192,19 @@
 .di-dash-call-btn {
     padding: 8px 14px;
     border-radius: 999px;
-    color: #e3e2e2;
-    background-color: rgba(227, 226, 226, 0.12);
+    color: #e4e2e4;
+    background-color: rgba(228, 226, 228, 0.12);
     transition-duration: 150ms;
 }
 
 .di-dash-call-btn:hover {
-    background-color: rgba(227, 226, 226, 0.22);
+    background-color: rgba(228, 226, 228, 0.22);
 }
 
 .di-dash-call-btn:checked,
 .di-dash-call-btn:active {
-    color: #153536;
-    background-color: #accdce;
+    color: #243145;
+    background-color: #b9c7e1;
 }
 
 .di-dash-call-btn-box {

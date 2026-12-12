@@ -2,12 +2,12 @@ import St from 'gi://St';
 
 // Cairo colours matching stylesheet.css (cairo can't read CSS, so they live here too).
 export const COLORS = {
-    normal: [0.67, 0.80, 0.81], // primary #accdce (fork theme)
+    normal: [0.73, 0.78, 0.88], // primary #b9c7e1 (fork theme)
     warn: [1.0, 0.62, 0.04],
     crit: [1.0, 0.71, 0.67], // error #ffb4ab
-    down: [0.67, 0.80, 0.81],
+    down: [0.73, 0.78, 0.88],
     up: [0.19, 0.82, 0.35],
-    dim: [0.89, 0.89, 0.89], // on_surface #e3e2e2
+    dim: [0.89, 0.89, 0.89], // on_surface #e4e2e4
 };
 
 function roundedRect(cr, x, y, w, h, r) {

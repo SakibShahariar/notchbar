@@ -291,6 +291,15 @@ notifications, fullscreen windows, and hidden-island cases still use
 GNOME's banner. With peek on, the island showing also hides the centre
 clock (dynamic clock-hide, after relogin).
 
+### 2026-12-13 — Palette changed again; re-themed via script
+
+Desktop palette changed at 00:24 (Matugen source `#0f1d30`, blue-grey)
+while the fork still carried the teal `#accdce` palette — island
+correctly did not follow on its own (static hexes by design). Ran
+`tools/apply-material-palette.sh`: surface `#1f1f21`, primary
+`#b9c7e1`; idempotent on re-run, nested `t_island` passes. Live
+session picks it up at next relogin.
+
 ## Open decisions
 
 - D1 `notification-peek`: resolved 2026-12-13 — ON (island instead of stock banner).
