@@ -37,7 +37,7 @@ export class ShelfItem {
         this.row = new St.BoxLayout({style_class: 'di-shelf-item', x_expand: true});
         this.main = new St.Button({style_class: 'di-shelf-item-main', x_expand: true});
         const content = new St.BoxLayout({style_class: 'di-shelf-item-content', x_expand: true});
-        this._icon = new St.Icon({style_class: 'di-shelf-item-icon', icon_name: FALLBACK_ICON, icon_size: 20, y_align: Clutter.ActorAlign.CENTER});
+        this._icon = new St.Icon({style_class: 'di-shelf-item-icon', icon_name: /^https?:/i.test(uri) ? 'web-browser-symbolic' : FALLBACK_ICON, icon_size: 20, y_align: Clutter.ActorAlign.CENTER});
         this._label = new St.Label({style_class: 'di-shelf-item-name', text: fallbackName(uri), x_expand: true, y_align: Clutter.ActorAlign.CENTER});
         this._label.clutter_text.ellipsize = Pango.EllipsizeMode.MIDDLE;
         content.add_child(this._icon);

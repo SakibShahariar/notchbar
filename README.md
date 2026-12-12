@@ -210,6 +210,8 @@ keeping two windows side by side. It has two parts: **Pinned** (what you keep) o
 **Recent** (clipboard history, if you turn it on) below. Each Recent row has a pin button that
 moves it up into Pinned; text stays in memory, an image is saved like a pasted one.
 
+<img src="docs/media/screenshots/shelf.png" alt="The Shelf tab: pinned files and links on top, recent copies below with pin buttons" width="400">
+
 - **Drop files on the notch.** Drag a file from Files, a browser or any app to the island: it
   opens on the Shelf tab, and you drop the file on the open panel. The thin top-bar strip above
   it doesn't take the drop.
@@ -233,8 +235,15 @@ over the island. Window-effect extensions such as Burn My Windows are told to le
 Off by default. When Claude Code, `sudo`, `ssh` or `git` needs an answer, the island shows the
 question and you answer there: a choice, Allow / Deny, or a password.
 
-- **Claude Code** (in a terminal): permission requests and Claude's multiple-choice questions,
-  through a hook. The Claude desktop app can't be answered from outside.
+| Claude Code permission | Claude Code question |
+| --- | --- |
+| <img src="docs/media/screenshots/prompt-permission.png" alt="Claude Code asking to run a Bash command, with Deny and Allow" width="400"> | <img src="docs/media/screenshots/prompt-question.png" alt="A question from Claude Code with three options" width="400"> |
+| **sudo password** | |
+| <img src="docs/media/screenshots/prompt-sudo.png" alt="sudo asking for a password in the island" width="400"> | |
+
+- **Claude Code** (in a terminal, or a Code session in the Claude app): permission requests and
+  Claude's multiple-choice questions, through a hook. The Claude app's own notifications can't be
+  answered from outside.
 - **sudo, ssh, git:** passwords and passphrases through their standard "askpass" option.
 - **Your scripts:** `island ask "Deploy?" yes no` prints the chosen answer.
 
