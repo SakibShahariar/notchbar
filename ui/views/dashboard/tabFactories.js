@@ -2,9 +2,8 @@ import {CalendarTab} from './calendarTab.js';
 import {SystemTab} from './systemTab.js';
 import {NotificationsTab} from './notificationsTab.js';
 import {TimerTab} from './timerTab.js';
-import {ShelfView} from '../shelfView.js';
+import {ShelfView} from '../shelf/shelfView.js';
 import {AiTab} from './aiTab.js';
-import {ClipboardTab} from './clipboardTab.js';
 import {NotesTab} from './notesTab.js';
 import {RemindersTab} from './remindersTab.js';
 import {CallTab} from './callTab.js';
@@ -16,9 +15,14 @@ export const TAB_FACTORIES = {
     system: () => new SystemTab(),
     notifications: actions => new NotificationsTab(actions),
     timer: actions => new TimerTab(actions),
-    shelf: (_actions, view) => new ShelfView({onCountChanged: c => view.setBadge('shelf', c)}),
+    shelf: (actions, view) => new ShelfView({
+        onCountChanged: c => view.setBadge('shelf', c),
+        copyText: text => actions.copyText(text),
+        copyClip: id => actions.copyClip(id),
+        removeClip: id => actions.removeClip(id),
+        clearClips: () => actions.clearClips(),
+    }),
     ai: actions => new AiTab(actions),
-    clipboard: actions => new ClipboardTab(actions),
     notes: actions => new NotesTab(actions),
     reminders: actions => new RemindersTab(actions),
     call: () => new CallTab(),

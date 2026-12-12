@@ -265,11 +265,11 @@
     </key>
     <key name="enable-clipboard-history" type="b">
       <default>false</default>
-      <summary>Keep the last 15 copied text snippets in memory and list them in the dashboard</summary>
+      <summary>Keep the last 15 copied texts, images and files in memory and list them under Recent on the Shelf</summary>
     </key>
     <key name="clipboard-shortcut" type="as">
       <default><![CDATA[['<Super>v']]]></default>
-      <summary>Keyboard shortcut that opens the island's clipboard history (needs clipboard history on)</summary>
+      <summary>Keyboard shortcut that opens the Shelf, where Recent is the clipboard history (needs clipboard history on)</summary>
     </key>
     <key name="enable-notes" type="b">
       <default>false</default>
@@ -317,6 +317,31 @@
     <key name="enable-call-tab" type="b">
       <default>true</default>
       <summary>Show a Call tab while an app or a browser tab is on a call (microphone held), with mute, a way back and a live preview of the call window</summary>
+    </key>
+    <key name="enable-prompts" type="b">
+      <default>false</default>
+      <summary>Answer questions from terminal tools (Claude Code hook, sudo/ssh/git askpass, island ask) in the island</summary>
+    </key>
+    <key name="prompt-allow-passwords" type="b">
+      <default>false</default>
+      <summary>Allow password prompts, only from the notchbar-ask helper at ask-helper-path</summary>
+    </key>
+    <key name="prompt-skip-focused" type="b">
+      <default>true</default>
+      <summary>Leave a question in its own window (terminal, Claude app) when that window is the focused one; switching to it while the island asks hands the question back</summary>
+    </key>
+    <key name="prompt-timeout-sec" type="i">
+      <range min="10" max="3600"/>
+      <default>300</default>
+      <summary>Seconds a prompt waits for an answer before the tool asks in the terminal instead</summary>
+    </key>
+    <key name="prompt-focus-shortcut" type="as">
+      <default><![CDATA[['<Super>Return']]]></default>
+      <summary>Keyboard shortcut that moves typing into the island's prompt field</summary>
+    </key>
+    <key name="ask-helper-path" type="s">
+      <default>''</default>
+      <summary>Path of the notchbar-ask helper allowed to ask for passwords; empty means ~/.local/bin/notchbar-ask</summary>
     </key>
   </schema>
 </schemalist>

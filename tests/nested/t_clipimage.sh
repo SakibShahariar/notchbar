@@ -1,5 +1,5 @@
 # Copied images in clipboard history: the thumbnail used to crash the Shell (freed GBytes).
-# Copies a PNG several times, opens/closes the Clipboard tab repeatedly, then checks the
+# Copies a PNG several times, opens/closes the Shelf (Recent list) repeatedly, then checks the
 # Shell is alive and a hidden tray indicator stays hidden in the island.
 U=$UUID
 PNG=/usr/share/pixmaps/Zoom.png

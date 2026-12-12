@@ -48,7 +48,6 @@ export default class DynamicIslandPrefs extends ExtensionPreferences {
         addSwitch(behaviour, 'expand-on-hover', 'Expand on hover', 'Show details while the pointer is over the island');
         addSwitch(behaviour, 'auto-hide-idle', 'Hide when idle', 'Fade out when idle; reveal on top-edge hover');
         addSwitch(behaviour, 'notification-peek', 'Notification banner peek', 'Briefly expand incoming notifications inside the island');
-        addSwitch(behaviour, 'enable-file-shelf', 'File drop shelf', 'Drag and drop temporary file holding tray in the island');
         addSwitch(behaviour, 'scroll-volume', 'Scroll wheel volume', 'Adjust volume by scrolling on the collapsed island or media card');
         addSpin(behaviour, 'task-threshold-sec', 'Task alert threshold', 'Seconds a command must run before it is tracked', 3600, 1);
         addSpin(behaviour, 'otp-clipboard-clear-sec', 'Clear OTP from clipboard', 'Seconds; 0 keeps it', 600);
@@ -60,7 +59,7 @@ export default class DynamicIslandPrefs extends ExtensionPreferences {
         addSwitch(alerts, 'alert-removable', 'USB drives and SD cards', 'When one is connected or removed');
 
         window.add(page);
-        window.add(buildExtrasPage(settings));
+        window.add(buildExtrasPage(settings, this.path));
         window.add(buildDesktopPage(settings));
     }
 }

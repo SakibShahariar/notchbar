@@ -1,4 +1,4 @@
-# Win+V opens the island's Clipboard tab and closes it again; no binding while clipboard
+# Win+V opens the island's Shelf (Recent = clipboard history) and closes it again; no binding while clipboard
 # history is off, and the binding is gone after disable.
 U=$UUID
 X='const e=Main.extensionManager.lookup("notchbar@snehangshu2002.github.io").stateObj; const d=e._views?.dashboard; const C=imports.gi.Clutter;'
@@ -8,7 +8,7 @@ gnome-extensions enable $U; wait_active; sleep 2
 ev "$X global._diKb ??= (C.get_default_backend?.() ?? global.stage.context.get_backend()).get_default_seat().create_virtual_device(C.InputDeviceType.KEYBOARD_DEVICE); 'ok'" >/dev/null
 echo "-- 1: history off -> not bound, Win+V does nothing"
 ev "$state"; key "C.KEY_Super_L, C.KEY_v"; ev "$state"
-echo "-- 2: history on -> Win+V opens the Clipboard tab"
+echo "-- 2: history on -> Win+V opens the Shelf tab"
 ev "$X e._settings.set_boolean('enable-clipboard-history', true); 'ok'" >/dev/null; sleep 0.5
 key "C.KEY_Super_L, C.KEY_v"; ev "$state"
 echo "-- 3: Win+V again closes it"

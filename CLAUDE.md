@@ -35,18 +35,19 @@ notchbar@.../
 ├── schemas/               # GSettings schema (.gschema.xml)
 ├── ui/
 │   ├── island.js          # Pill container, expand/collapse states, animation
-│   └── views/             # One view per activity (mediaView.js, osdView.js, taskView.js, otpView.js)
+│   └── views/             # One view per activity (mediaView.js, osdView.js, taskView.js, otpView.js, promptView.js); shelf/ = Shelf tab (Pinned + Recent)
 ├── providers/             # Data sources; NO UI code here
 │   ├── mpris.js           # D-Bus MPRIS watcher
 │   ├── osd.js             # Intercepts Main.osdWindowManager
 │   ├── tasks.js           # D-Bus service for terminal task events
+│   ├── prompts.js         # D-Bus Prompts.Ask: questions answered in the island (docs/prompts.md)
 │   ├── voice.js           # Voice agent process + shortcut (docs/voice-agent.md)
 │   ├── otp.js             # Watches notifications from GSConnect
 │   ├── sysmon.js          # /proc sampling (CPU, memory, network, disk, processes)
 │   ├── notifications.js   # Message tray list for the dashboard
 │   ├── dashboard.js       # Idle activity: clock + sysmon + notifications
 │   ├── aiChat.js          # AI popup process, gemini/ollama CLI, optional API keys
-│   ├── clipboardHistory.js# Last 15 copied texts, memory only, OTPs skipped
+│   ├── clipboardHistory.js# Last 15 copied texts/images/files (Shelf's Recent), memory only, OTPs skipped
 │   ├── notes.js           # Scratchpad file (async load/save)
 │   └── weather.js         # Open-Meteo, opt-in (network)
 ├── icons/                 # Tab SVGs (outline + -fill); NOTICE-lucide.txt
@@ -54,9 +55,11 @@ notchbar@.../
 ├── core/
 │   ├── activityQueue.js   # Priority + timeout logic for what the island shows
 │   ├── extras.js          # Wires mascot, AI chat, Super+I, clipboard, notes, weather to the dashboard
+│   ├── promptBridge.js    # Prompts provider + Super+Return focus shortcut
 │   └── signals.js         # Helper for tracking/disconnecting signals
+├── helper/                # notchbar-ask (Rust, source only): askpass, Claude Code hook, `island ask`
 └── tools/
-    ├── shell-hook.sh      # bash/zsh hook that reports commands to the extension
+    ├── shell-hook.sh      # bash/zsh hook that reports commands to the extension (+ opt-in askpass)
     ├── ai-popup.js        # GTK4 + WebKitGTK 6 popup for Gemini / ChatGPT (separate process)
     ├── voice-agent.js     # Voice: record → whisper.cpp → claude -p → Piper (separate process)
     └── voice-setup.sh     # One-time whisper.cpp build + speech model/voice download
@@ -72,7 +75,7 @@ Each provider pushes an activity object to `activityQueue`:
 { id, source, priority, view, data, timeoutMs, sticky }
 ```
 
-Priority (high → low): OTP > task finished > OSD > system alert (lock keys, Do Not Disturb, power, removable drive) > task running > media. Higher priority temporarily interrupts lower and then gives control back. Only one expanded activity at a time; others can show as a small indicator in the collapsed pill.
+Priority (high → low): OTP > prompt (a terminal tool waiting for an answer) > task finished > OSD > system alert (lock keys, Do Not Disturb, power, removable drive) > task running > media. Higher priority temporarily interrupts lower and then gives control back. Only one expanded activity at a time; others can show as a small indicator in the collapsed pill.
 
 ### Developer task alerts design
 
@@ -120,7 +123,7 @@ gnome-extensions disable notchbar@snehangshu2002.github.io
 journalctl -f -o cat /usr/bin/gnome-shell
 
 # Build the zip locally (for a hand install only; releases come from CI)
-gnome-extensions pack --extra-source=ui --extra-source=providers --extra-source=core --extra-source=tweaks --extra-source=prefs --extra-source=tools --extra-source=icons --extra-source=LICENSE
+gnome-extensions pack --extra-source=ui --extra-source=providers --extra-source=core --extra-source=tweaks --extra-source=prefs --extra-source=tools --extra-source=helper --extra-source=icons --extra-source=LICENSE
 ```
 
 On Wayland the main session can't reload extensions without logging out, so always test in a nested session first.
@@ -174,6 +177,8 @@ A `v*` tag push checks the tag equals `v` + `version-name` (fails first otherwis
 - Voice agent (2026-12-09): on the user's request, a Siri-like voice agent with Claude Code (`claude -p`) as the agent; no local LLM (Ollama and VoiceStudio were dropped as too heavy). Super+Alt+Space toggles listening; whisper.cpp small (multilingual: English, Hindi, Bengali) does speech-to-text; Piper speaks English/Hindi replies, other languages are shown only. It runs your own Claude Code permissions (no permission flags). It is off by default, runs as a separate process, and its only network use is Claude itself. Speech files (~0.65 GB) come from `tools/voice-setup.sh`, never from the extension. Design: `docs/voice-agent.md`.
 
 - Redesign (2026-12-11): default motion is a critically damped spring (`animation-style` `spring`); its driver ticks per frame only while a spring is unsettled, an agreed exception to the no-per-frame rule. Dashboard sections are an icon tab strip (`ui/views/dashboard/tabRegistry.js`); the calendar has local events plus opt-in read-only GNOME calendar events (guarded `requestRange` wrap, GNOME 46); extras: world clocks, reminders tab, call tab, System restyle. Copyright lines at the top of copied files are required by the GPL and must never be removed; no other third-party credit is kept (user's choice).
+
+- Prompts and Shelf (2026-12-12): on the user's request, questions from terminal tools are answered in the island: Claude Code CLI (`PermissionRequest` hook, `PreToolUse` on `AskUserQuestion`), sudo/ssh/git through askpass, and `island ask` for scripts. The Claude desktop app can't be answered from outside. A short-lived Rust helper `helper/` (`notchbar-ask`, source only, no daemon) calls `Prompts.Ask` on the session bus through `busctl` (no D-Bus crate: they need newer Rust than Ubuntu's 1.75; crate versions pinned in `helper/Cargo.lock`). Off by default; password prompts need a second switch and are accepted only from the helper's executable; the island never takes the keyboard unasked (click the field or Super+Return), and stays out of it when the asking window (found by walking parent pids) is focused (`prompt-skip-focused`, default on). Prompt text and answers are never logged. The Clipboard tab is merged into the Shelf: Pinned (files, links, pinned text) on top, Recent (clipboard history, now also copied files) below with a pin button. Design: `docs/prompts.md`.
 
 ## Open decisions
 

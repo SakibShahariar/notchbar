@@ -10,7 +10,6 @@ export const TAB_REGISTRY = [
     {id: 'timer', title: 'Timer', icon: 'di-timer', iconFill: 'di-timer-fill'},
     {id: 'shelf', title: 'Shelf', icon: 'di-shelf', iconFill: 'di-shelf-fill', optional: true, instant: true},
     {id: 'ai', title: 'AI', icon: 'di-sparkle-symbolic', iconFill: 'di-sparkle-symbolic', optional: true},
-    {id: 'clipboard', title: 'Clipboard', icon: 'di-clipboard', iconFill: 'di-clipboard', optional: true},
     {id: 'notes', title: 'Notes', icon: 'di-text', iconFill: 'di-text', optional: true},
     {id: 'call', title: 'Call', icon: 'di-phone', iconFill: 'di-phone-fill', optional: true},
     {id: 'reminders', title: 'Reminders', icon: 'di-tasks', iconFill: 'di-tasks-fill', optional: true},

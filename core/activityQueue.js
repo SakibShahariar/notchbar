@@ -12,6 +12,7 @@ export const Priority = Object.freeze({
     OSD: 30,
     TASK_FINISHED: 40,
     VOICE: 45, // the user asked for it
+    PROMPT: 47, // a terminal tool is waiting for an answer
     OTP: 50,
 });
 

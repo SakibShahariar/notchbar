@@ -16,7 +16,7 @@ import {TAB_FACTORIES} from './tabFactories.js';
 // the `actions` callbacks, never to D-Bus or the filesystem.
 // actions: {setDetail(on), activate(id), dismiss(id), clearAll(), setDnd(on), openAi(),
 //   askAi(prompt, backend), openAiWeb(service), setAiBackend(id), copyText(text),
-//   copyClip(id), removeClip(id), clearClips(), setNotes(text), timer actions...}
+//   copyClip(id), removeClip(id), clearClips() (Shelf's Recent list), setNotes(text), timer actions...}
 export class DashboardView {
     constructor(actions) {
         this.autoExpand = false;
@@ -162,8 +162,20 @@ export class DashboardView {
             this._showTab('calendar');
     }
 
+    // The Shelf tab holds both the file drop area and the Recent clipboard list; it shows
+    // while either is switched on.
     setShelfEnabled(enabled) {
-        this.setTabEnabled('shelf', enabled);
+        this._shelf.setSections({files: enabled});
+        this._syncShelfTab();
+    }
+
+    setRecentEnabled(enabled) {
+        this._shelf.setSections({recent: enabled});
+        this._syncShelfTab();
+    }
+
+    _syncShelfTab() {
+        this.setTabEnabled('shelf', this._shelf.anyEnabled);
     }
 
     // model: {calendar, worldClocks} from the extras, or null (see CalendarTab.setModel).
@@ -176,7 +188,7 @@ export class DashboardView {
     }
 
     setClipboard(items) {
-        this._clipboard.update(items);
+        this._shelf.setRecent(items);
     }
 
     setNotes(text) {

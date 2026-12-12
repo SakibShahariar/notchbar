@@ -42,6 +42,16 @@ ev "$X s.addUris(['file:///tmp/p1.txt']); e._shelf._actions.sendToPhone(s.items)
 ev "$X JSON.stringify(e._queue.all.filter(a=>a.source==='shelf').map(a=>a.data.title))"
 ev "$X String(e._shelf._actions.canSendToPhone)"
 
+echo "-- merged Shelf: Recent records copied files; pinning text and files moves them into Pinned"
+ev "$X e._settings.set_boolean('enable-clipboard-history', true); s.clear(); 'ok'" >/dev/null; sleep 0.3
+ev "const St=imports.gi.St; St.Clipboard.get_default().set_content(St.ClipboardType.CLIPBOARD, 'x-special/gnome-copied-files', new GLib.Bytes(new TextEncoder().encode(['copy','file:///tmp/n1.txt','file:///tmp/n2.txt'].join(String.fromCharCode(10))))); 'ok'" >/dev/null; sleep 0.6
+ev "const St=imports.gi.St; St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, 'pin me'); 'ok'" >/dev/null; sleep 0.6
+ev "$X JSON.stringify(e._extras._clips.items.map(c=>({kind:c.kind, uris:c.uris})))"
+ev "$X const it=e._extras._clips.items; s.pin(it.find(c=>c.kind==='text')); s.pin(it.find(c=>c.kind==='files')); JSON.stringify({pinned:s.count, uris:s.items, recent:e._extras._clips.items.length, recentRows:s.recent._list.get_n_children()})"
+echo "-- tab shows while either half is on (expect true, true, false)"
+ev "$X const b=()=>e._views.dashboard._tabButtons.shelf.visible; const r=[b()]; e._settings.set_boolean('enable-file-shelf', false); r.push(b()); e._settings.set_boolean('enable-clipboard-history', false); r.push(b()); e._settings.set_boolean('enable-file-shelf', true); JSON.stringify(r)"
+ev "$X s.clear(); 'ok'" >/dev/null
+
 case "$WD" in
   *di-nested*)
     echo "-- drop helper: start, window placed, overlay mode"

@@ -33,6 +33,11 @@ jobs:
       - name: Validate schema
         run: glib-compile-schemas --strict --dry-run schemas/
 
+      # The notchbar-ask helper ships as source only; this just proves it builds and its
+      # tests pass, with the versions pinned in helper/Cargo.lock (they build on Rust 1.75).
+      - name: Test helper
+        run: cargo test --release --locked --manifest-path helper/Cargo.toml
+
       # Same file set as `gnome-extensions pack` with the --extra-source list in
       # CLAUDE.md, built with plain zip so the runner doesn't need gnome-shell.
       # GNOME 45+ compiles schemas itself, so only the .xml goes in.
@@ -42,8 +47,8 @@ jobs:
           uuid=$(jq -r .uuid metadata.json)
           zipfile="$uuid.shell-extension.zip"
           zip -r "$zipfile" metadata.json extension.js prefs.js stylesheet.css LICENSE icons \
-              schemas/*.gschema.xml ui providers core tweaks prefs tools \
-              -x '*/.*'
+              schemas/*.gschema.xml ui providers core tweaks prefs tools helper \
+              -x '*/.*' 'helper/target/*'
           unzip -l "$zipfile" | tail -1
           echo "zip=$zipfile" >> "$GITHUB_OUTPUT"
 

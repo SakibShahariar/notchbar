@@ -98,6 +98,7 @@ export class ShelfBridge {
             }),
             pick: () => this._provider?.pickFiles(),
             copy: uris => this._actions?.copy(uris),
+            saveImage: (bytes, mime, cb) => this._actions ? this._actions.saveImage(bytes, mime, cb) : cb(null),
             sendToPhone: uris => this._actions?.sendToPhone(uris),
         });
         this._actions.onGsconnectChanged = on => this._shelf?.setPhoneAvailable(on);

@@ -106,6 +106,16 @@ export class ShelfActions {
         });
     }
 
+    // A clipboard-history image pinned to the Shelf: written to the pasted-image cache so it
+    // becomes a file like any other. cb(uri) or cb(null).
+    saveImage(bytes, mime, cb) {
+        if (!bytes || bytes.get_size() > MAX_IMAGE_BYTES) {
+            cb(null);
+            return;
+        }
+        savePastedImage(bytes, mime, this._cancellable, cb);
+    }
+
     // File items go out as text/uri-list so a file manager pastes the files themselves; a
     // shelf holding only web links goes out as plain text, which is what a browser wants.
     copy(uris) {

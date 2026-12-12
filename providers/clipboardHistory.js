@@ -2,6 +2,8 @@ import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
 import St from 'gi://St';
 
+import {splitUriLines} from '../core/uris.js';
+
 const MAX_ITEMS = 15;
 // Anything longer is still recorded, but only this much is kept: the list is for snippets,
 // and a huge paste shouldn't sit in the Shell's memory.
@@ -12,6 +14,10 @@ const MAX_IMAGES = 5;
 const MAX_IMAGE_BYTES = 16 * 1024 * 1024;
 const TEXT_TYPES = ['text/plain;charset=utf-8', 'text/plain', 'UTF8_STRING', 'STRING', 'TEXT'];
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/bmp'];
+// Files copied in a file manager (Nautilus offers both; the GNOME one comes first).
+const FILE_TYPES = ['x-special/gnome-copied-files', 'text/uri-list'];
+const URI_LIST = 'text/uri-list';
+const MAX_FILES = 64;
 
 // Last copied text snippets and images, in memory only (never written to disk, never logged).
 // Checked against GNOME Shell / Mutter 46: MetaSelection emits 'owner-changed'
@@ -21,7 +27,8 @@ export class ClipboardHistoryProvider {
     constructor({onUpdate, isExcluded = () => false}) {
         this._onUpdate = onUpdate;
         this._isExcluded = isExcluded;
-        // {id, kind: 'text', text, time} or {id, kind: 'image', bytes, mime, size, hash, time}
+        // {id, kind: 'text', text, time}, {id, kind: 'image', bytes, mime, size, hash, time}
+        // or {id, kind: 'files', uris, key, time}
         this._items = [];
         this._nextId = 1;
         this._serial = 0;
@@ -42,6 +49,14 @@ export class ClipboardHistoryProvider {
         // Only the newest read counts if several copies land before the first reply.
         const serial = ++this._serial;
         const types = this._clipboard.get_mimetypes(St.ClipboardType.CLIPBOARD) ?? [];
+        const files = FILE_TYPES.find(t => types.includes(t));
+        if (files) {
+            this._clipboard.get_content(St.ClipboardType.CLIPBOARD, files, (_c, bytes) => {
+                if (this._onUpdate && serial === this._serial)
+                    this._recordFiles(bytes);
+            });
+            return;
+        }
         // Text wins when both are offered (a spreadsheet cell also offers a picture of itself).
         const image = types.some(t => TEXT_TYPES.includes(t))
             ? null : IMAGE_TYPES.find(t => types.includes(t));
@@ -77,6 +92,23 @@ export class ClipboardHistoryProvider {
         this._emit();
     }
 
+    _recordFiles(bytes) {
+        let text = '';
+        try {
+            text = new TextDecoder().decode(bytes?.toArray() ?? new Uint8Array());
+        } catch {
+            return;
+        }
+        // gnome-copied-files starts with a "copy"/"cut" line, which splitUriLines drops.
+        const uris = splitUriLines(text).slice(0, MAX_FILES);
+        if (!uris.length)
+            return;
+        const key = uris.join('\n');
+        this._items = this._items.filter(i => i.key !== key);
+        this._push({kind: 'files', uris, key});
+        this._emit();
+    }
+
     _recordImage(borrowed, mime) {
         const size = borrowed?.get_size() ?? 0;
         if (size === 0 || size > MAX_IMAGE_BYTES)
@@ -101,10 +133,14 @@ export class ClipboardHistoryProvider {
 
     copy(id) {
         const item = this._items.find(i => i.id === id);
-        if (item?.kind === 'image')
+        if (item?.kind === 'image') {
             this._clipboard.set_content(St.ClipboardType.CLIPBOARD, item.mime, item.bytes);
-        else if (item)
+        } else if (item?.kind === 'files') {
+            const body = `${item.uris.join('\r\n')}\r\n`;
+            this._clipboard.set_content(St.ClipboardType.CLIPBOARD, URI_LIST, new GLib.Bytes(new TextEncoder().encode(body)));
+        } else if (item) {
             this._clipboard.set_text(St.ClipboardType.CLIPBOARD, item.text);
+        }
     }
 
     remove(id) {

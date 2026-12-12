@@ -1,0 +1,17 @@
+[package]
+name = "notchbar-ask"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Asks the Notchbar GNOME Shell extension a question (askpass, Claude Code hook, scripts) and prints the answer"
+publish = false
+
+# Versions build with the Rust packaged by Ubuntu 24.04 (1.75); Cargo.lock pins them.
+[dependencies]
+libc = "0.2"
+serde_json = "1"
+zeroize = "1"
+
+[profile.release]
+strip = true
+lto = true

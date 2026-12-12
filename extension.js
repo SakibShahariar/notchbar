@@ -22,6 +22,7 @@ import {OtpView} from './ui/views/otpView.js';
 import {AlertView} from './ui/views/alertView.js';
 import {TimerView} from './ui/views/timerView.js';
 import {NotifBannerView} from './ui/views/notifBannerView.js';
+import {PromptView} from './ui/views/promptView.js';
 import {DashboardView} from './ui/views/dashboard/dashboardView.js';
 import {MprisProvider} from './providers/mpris.js';
 import {OsdProvider} from './providers/osd.js';
@@ -43,6 +44,7 @@ import {TrayTweaks} from './tweaks/tray.js';
 import {DashboardProvider} from './providers/dashboard.js';
 import {ShelfBridge} from './core/shelfBridge.js';
 import {DashboardExtras} from './core/extras.js';
+import {PromptBridge} from './core/promptBridge.js';
 
 const HOVER_LEAVE_MS = 250;
 const EDGE_HIDE_MS = 350;
@@ -122,6 +124,10 @@ export default class DynamicIslandExtension extends Extension {
             }),
             task: new TaskView(),
             voice: new VoiceView(),
+            prompt: new PromptView({
+                answer: (id, answered, value) => this._prompts?.actions.answer(id, answered, value),
+                focus: () => this._focusPrompt(),
+            }),
             otp: new OtpView({
                 dismiss: () => this._otp?.dismiss(),
                 clearAfterSec: () => this._settings.get_int('otp-clipboard-clear-sec'),
@@ -163,6 +169,11 @@ export default class DynamicIslandExtension extends Extension {
                 (this._displayed()?.priority ?? 0) <= Priority.OSD,
         });
         this._tasks = new TasksProvider(this._queue, this._settings);
+        this._prompts = new PromptBridge({
+            queue: this._queue,
+            settings: this._settings,
+            focusPrompt: () => this._focusPrompt(),
+        });
         this._voice = new VoiceProvider(this._queue, this._settings, `${this.path}/tools/voice-agent.js`);
         this._otp = new OtpProvider(this._queue);
         this._dashboard = new DashboardProvider(this._queue, {
@@ -514,6 +525,16 @@ export default class DynamicIslandExtension extends Extension {
         return Clutter.EVENT_STOP;
     }
 
+    // A prompt on the island gets the keyboard only when asked (click on its field, or the
+    // shortcut): keys already being typed into a terminal must never land in a password field.
+    _focusPrompt() {
+        if (this._activeView !== this._views.prompt)
+            return false;
+        this._userExpanded = true;
+        this._applyState();
+        return true;
+    }
+
     _close() {
         this._userExpanded = false;
         if (this._pager.picking) {
@@ -764,6 +785,9 @@ export default class DynamicIslandExtension extends Extension {
         // Kills the voice agent (and any claude/whisper it runs) and removes its shortcut.
         this._voice?.destroy();
         this._voice = null;
+        // Every waiting prompt is answered "use the terminal" before the bus name goes.
+        this._prompts?.destroy();
+        this._prompts = null;
         this._tasks?.destroy();
         this._tasks = null;
         this._osd?.destroy();

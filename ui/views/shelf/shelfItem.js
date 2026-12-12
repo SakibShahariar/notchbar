@@ -4,7 +4,7 @@ import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 
-import {isCancelled} from '../../core/signals.js';
+import {isCancelled} from '../../../core/signals.js';
 
 const FALLBACK_ICON = 'text-x-generic-symbolic';
 

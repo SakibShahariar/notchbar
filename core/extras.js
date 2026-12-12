@@ -187,7 +187,7 @@ export class DashboardExtras {
 
     _syncClipboard() {
         const on = this._settings.get_boolean('enable-clipboard-history');
-        this._view.setTabEnabled('clipboard', on);
+        this._view.setRecentEnabled(on);
         if (on && !this._clips) {
             this._clips = new ClipboardHistoryProvider({
                 onUpdate: items => this._view?.setClipboard(items),
@@ -201,14 +201,15 @@ export class DashboardExtras {
         this._syncClipKeybinding();
     }
 
-    // Win+V (by default) opens the island's Clipboard tab, or closes it when it's showing.
+    // Win+V (by default) opens the Shelf (its Recent list is the clipboard history), or closes
+    // it when it's showing.
     toggleClipboard() {
         if (!this._settings.get_boolean('enable-clipboard-history'))
             return;
-        if (this._host.isDashboardOpenOn('clipboard'))
+        if (this._host.isDashboardOpenOn('shelf'))
             this._host.closeIsland();
         else
-            this._host.openDashboard('clipboard');
+            this._host.openDashboard('shelf');
     }
 
     _syncClipKeybinding() {

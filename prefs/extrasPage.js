@@ -1,8 +1,8 @@
 import Adw from 'gi://Adw';
-import Gtk from 'gi://Gtk';
 
 import {makeRows} from './rows.js';
-import {gnomeConflicts} from './shortcutConflict.js';
+import {makeShortcutAdder} from './shortcutRow.js';
+import {addPromptsGroup} from './promptsGroup.js';
 
 const SHAPES = [
     ['pixel', 'Pixel critter (walks)'],
@@ -43,37 +43,19 @@ const UNITS = [
     ['fahrenheit', 'Fahrenheit'],
 ];
 
-// Mascot, AI chat and the opt-in dashboard widgets.
-export function buildExtrasPage(settings) {
+// Shelf, mascot, AI chat and the opt-in dashboard widgets.
+export function buildExtrasPage(settings, extPath) {
     const page = new Adw.PreferencesPage({title: 'Extras', icon_name: 'applications-science-symbolic'});
     const {group, addSwitch, addCombo, addSpin, addEntry} = makeRows(settings);
 
-    // Accelerator entry for an 'as' key; invalid text snaps back to the stored value. A note
-    // below it names any GNOME action using the same keys, so the user can pick another.
-    const addShortcut = (grp, key, title) => {
-        const row = new Adw.EntryRow({title, use_markup: false, show_apply_button: true});
-        const clash = new Adw.ActionRow({use_markup: false, visible: false});
-        clash.add_prefix(new Gtk.Image({icon_name: 'dialog-warning-symbolic'}));
-        const sync = () => {
-            row.text = settings.get_strv(key)[0] ?? '';
-            const names = gnomeConflicts(row.text);
-            clash.visible = names.length > 0;
-            clash.title = `GNOME also uses this shortcut: ${names.join(', ')}`;
-            clash.subtitle = "On GNOME 50 and later, GNOME's shortcut wins over the island's. Choose another one above, or clear it in GNOME Settings → Keyboard.";
-        };
-        sync();
-        const id = settings.connect(`changed::${key}`, sync);
-        row.connect('destroy', () => settings.disconnect(id));
-        row.connect('apply', () => {
-            const text = row.text.trim();
-            if (text === '' || Gtk.accelerator_parse(text)[0])
-                settings.set_strv(key, text ? [text] : []);
-            else
-                sync();
-        });
-        grp.add(row);
-        grp.add(clash);
-    };
+    const addShortcut = makeShortcutAdder(settings);
+
+    const shelf = group(page, 'Shelf', 'One tab for files you keep and what you copied lately. Pin a Recent item to keep it.');
+    addSwitch(shelf, 'enable-file-shelf', 'File drop area', 'Drop files and links on the notch to hold them on the Shelf');
+    addSwitch(shelf, 'enable-clipboard-history', 'Recent clipboard', 'Last 15 copied texts, images and files, in memory only; phone codes are never kept');
+    addShortcut(shelf, 'clipboard-shortcut', 'Shelf shortcut (e.g. <Super>v)');
+
+    addPromptsGroup(page, settings, extPath, {group, addSwitch, addSpin, addEntry, addShortcut});
 
     const mascot = group(page, 'Mascot Bot', 'A small companion in the idle island. Its eyes follow the pointer; click it to open AI chat.');
     addSwitch(mascot, 'mascot-enabled', 'Show the mascot');
@@ -104,8 +86,6 @@ export function buildExtrasPage(settings) {
     addEntry(keys, 'ai-openai-model', 'OpenAI model');
 
     const widgets = group(page, 'Dashboard Widgets');
-    addSwitch(widgets, 'enable-clipboard-history', 'Clipboard history', 'Last 15 copied texts, in memory only; phone codes are never kept');
-    addShortcut(widgets, 'clipboard-shortcut', 'Clipboard shortcut (e.g. <Super>v)');
     addSwitch(widgets, 'enable-notes', 'Scratchpad', 'Notes saved to ~/.local/share/dynamic-island/scratchpad.txt');
     addSwitch(widgets, 'enable-reminders', 'Reminders', 'To-do list saved to ~/.local/share/dynamic-island/todo.json');
     addSwitch(widgets, 'enable-call-tab', 'Call tab', 'While a call app or a browser call holds the microphone: mute, back to call, live window preview');
