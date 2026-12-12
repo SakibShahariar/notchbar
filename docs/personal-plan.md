@@ -1,0 +1,192 @@
+# Personal fork plan — Sakib's Material bar setup
+
+Goal: keep the island features (media, OSD, dev-task alerts, OTP, dashboard)
+**without** the top-bar takeover. The bar stays exactly as-is:
+Material-Gnome theme panel, Just Perfection (clock centre, position 0),
+Top Bar Organizer's curated left/centre/right ordering, Dhruva dock at bottom
+(dynamic-panel/hybrid-panel off).
+
+Fork: https://github.com/SakibShahariar/notchbar (from snehangshu2002/notchbar)
+Local: ~/Projects/notchbar — GPL-3.0-or-later, keep LICENSE + notices intact.
+
+## Phase 0 — Safety net (no behaviour change)
+
+- [ ] Work on branch `personal/material-bar`; keep fork `main` == upstream/main
+      so `git fetch upstream && git merge upstream/main` stays clean.
+- [ ] Back up the installed copy:
+      `cp -a ~/.local/share/gnome-shell/extensions/notchbar@snehangshu2002.github.io ~/Projects/notchbar-upstream-0.2.1.bak`
+- [ ] Record current dconf overrides (`dconf dump /org/gnome/shell/extensions/notchbar/`):
+      only real override today is `tweak-island-quick-settings=false`
+      (schema default is true), plus same-as-default `island-style='notch'`.
+- [ ] Rule for this fork: **never push a `v*` tag** — `.github/workflows/release.yml`
+      would build a GitHub release and attempt an extensions.gnome.org upload
+      under this account. Personal builds are packed locally instead.
+
+## Phase 1 — Settings-only trial on the installed upstream copy
+
+Prove the UX with gsettings alone before touching fork code:
+
+```bash
+S=org.gnome.shell.extensions.notchbar
+gsettings set $S tweak-macos-topbar false        # the big one: no transparent/black bar takeover
+gsettings set $S tweak-island-quick-settings false # already false; keep QS menu stock
+gsettings set $S auto-hide-idle true              # idle pill gone -> centre clock untouched at rest
+gsettings set $S island-style 'pill'              # floating pill, not edge-fused notch
+gsettings set $S notification-peek false          # trial: stock GNOME banners (decision D1)
+gnome-extensions enable notchbar@snehangshu2002.github.io
+```
+
+Acceptance (all must hold, screenshot the bar before/after):
+- [ ] Panel looks identical to pre-trial: Material-Gnome panel styling,
+      organizer order intact (GSConnect, appindicators, update-checker,
+      github-notifier, ytrawl, keyboard, a11y, Quick Settings last on right;
+      Vitals/netspeed on left), Logo Menu untouched.
+- [ ] Centre clock visible and clickable (calendar opens) while idle.
+- [ ] Volume change shows island OSD; media shows compact/expanded card.
+- [ ] `sleep 12` in bash shows task flash (note: user's shell is fish, so the
+      ~/.bashrc hook at line 33 only covers bash; use `island run` from fish).
+- [ ] Disable -> no leftover actors/classes on #panel (Looking Glass `lg`),
+      no JS errors in `journalctl -f -o cat /usr/bin/gnome-shell | grep -i dynamic-island`.
+- [ ] Lock/unlock cycle clean.
+
+Rollback: `gnome-extensions disable …` and reset the keys above.
+
+## Phase 2 — Codify the trial winners as fork defaults (1 small commit)
+
+Only settings that won in Phase 1. Defaults-only diff = tiny upstream merge surface.
+
+- [ ] `schemas/org.gnome.shell.extensions.notchbar.gschema.xml`:
+      `tweak-macos-topbar` default true->false,
+      `tweak-island-quick-settings` default true->false,
+      plus trial winners for `auto-hide-idle`, `notification-peek`,
+      `mascot-enabled` (see decisions below).
+- [ ] `glib-compile-schemas schemas/` (compiled output is gitignored).
+- [ ] `metadata.json`: mark modified (GPL §5a) — e.g. `version-name`
+      `0.2.1+sakib.1`, name stays Notchbar; add `docs/personal-plan.md`
+      change log entry with date. Do not touch LICENSE.
+- [ ] `README.md` settings table rows 250-253/376: update the two
+      "on by default" claims to match the fork defaults.
+- [ ] Commit + push to fork branch (per global rule: push after commit).
+
+## Phase 2b — Theme the island (Material palette)
+
+The island is pure `#000` + white text + iOS blue `#4da3ff` accent; the
+desktop theme is Matugen Material You (`~/.config/gtk-4.0/colors.css`,
+wallpaper source `#dc5312`, dark scheme, accent-orange). Desktop panel is
+already a floating transparent pill (`gnome-shell.css` #panel: width
+100%-60px, margin 2px, height 30px, text `#f9ddd3`).
+
+Palette mapping (St CSS has no `var()`, so values are hardcoded in the fork;
+re-map when the Matugen palette changes):
+
+| Upstream token | Fork (Material token) | Value |
+| --- | --- | --- |
+| island bg `#000` | `surface_container` | `#2b1c17` |
+| island fade `#000` | `surface_container` | `#2b1c17` |
+| white text `#fff` / `rgba(255,255,255,x)` | `on_surface` / same alpha | `#f9ddd3` / `rgba(249,221,211,x)` |
+| secondary text tiers | `on_surface_variant` (where a solid is needed) | `#dcc1b8` |
+| accent `#4da3ff`, `rgba(77,163,255,x)` | `primary` | `#ffb59a` / `rgba(255,181,154,x)` |
+| black text on accent | `on_primary` | `#5b1b00` |
+| island border `rgba(255,255,255,.09)` | `outline_variant` | `#55433c` |
+| glow blue `rgba(0,120,215,.31)`, islandFx `DEFAULT_GLOW [0,120,215]` | `primary` | `[255,181,154]` |
+| graph `normal/down [0.30,0.64,1.0]` | `primary` | `[1.0,0.71,0.60]` |
+| graph `crit [1.0,0.27,0.23]` | `error` | `#ffb4ab` |
+
+Keep functional semantics: task success green, recording-red,
+privacy dots (mic/camera/screen) stay recognisable; `warn` amber stays.
+
+Files: `stylesheet.css` (bg, accent 11x + 2 rgba, glow, fades, text tiers,
+header contrast comment), `ui/islandFx.js` (DEFAULT_GLOW + contrast comment),
+`ui/views/dashboard/graph.js` (COLORS). One commit, `feat(theme): …`.
+Acceptance: island pill/card/dashboard visibly warm Material on the live
+bar, contrast of secondary text still >= 4.5:1 on the new surface,
+album-art glow still drifts (now primary-tinted by default), graphs
+readable in System tab.
+
+## Phase 3 — Install the fork, run upstream tests
+
+- [ ] Replace installed dir with symlink (upstream Option 3, README:294-304):
+      `ln -s ~/Projects/notchbar ~/.local/share/gnome-shell/extensions/notchbar@snehangshu2002.github.io`
+      (after Phase 0 backup). Wayland: log out/in for the shell to pick it up;
+      test in nested session first where possible.
+- [ ] Upstream tests (`docs/development.md`): run single scripts via
+      `tests/nested/run.sh <test>` — at least `t_island`, `t_macos_look`,
+      `t_qslook`, `t_banner`, `t_features`. Expect `t_macos_look`/`t_qslook`
+      assertions about *defaults* to need updating in the fork branch.
+- [ ] CLAUDE.md checklist: enable/disable x3, lock/unlock, fullscreen hides
+      island, works with no media player / no GSConnect / no shell hook.
+- [ ] Re-run Phase 1 acceptance on the fork build.
+
+## Phase 4 — Only if the trial shows a need (separate commits, deferred)
+
+- [ ] Remove/hide the macOS-bar tweak entirely (`tweaks/topBarLook.js` wiring
+      in `extension.js`, switch in `prefs.js:89`, CSS `#panel.di-topbar-*`)
+      instead of default-off — only if stray dconf values keep re-enabling it.
+- [ ] Hide the dangerous Desktop switches (`tweak-tray-in-island`,
+      `tweak-clock-right` in `prefs/desktopPage.js`) so they can't be
+      fat-fingered against Top Bar Organizer.
+- [ ] Horizontal island offset so an active island doesn't cover the centre
+      clock (`ui/island.js` `_computeLayout` x calc) — invasive, last resort.
+- [ ] Fish support for `tools/shell-hook.sh` (currently bash/zsh only);
+      until then `island run <cmd>` from fish.
+- [ ] Shortcut check: Super+I (AI chat) and Super+V (clipboard history,
+      off by default; GNOME 50+ notification list wins anyway).
+
+## Phase 5 — Personal release & upstream sync
+
+- [ ] Pack locally only when needed:
+      `gnome-extensions pack --extra-source=ui --extra-source=providers --extra-source=core --extra-source=tweaks --extra-source=prefs --extra-source=tools --extra-source=icons --extra-source=LICENSE`
+- [ ] Sync cycle: `git fetch upstream && git merge upstream/main` into
+      `personal/material-bar`; expect conflicts only in gschema defaults.
+- [ ] Final state decision: leave enabled daily, or disable when unused.
+
+## Trial log
+
+### 2026-12-12 — Phase 0 + Phase 1 settings trial (executed)
+
+- Phase 0 done: branch `personal/material-bar` created in
+  `~/Projects/notchbar`; installed copy backed up to
+  `~/Projects/notchbar-upstream-0.2.1.bak` (1.1 MB); pre-trial dconf
+  saved to `~/Projects/notchbar-dconf-before-trial.txt`.
+- Phase 1 applied on the installed upstream copy (no code changes):
+  `tweak-macos-topbar=false`, `tweak-island-quick-settings=false`,
+  `auto-hide-idle=true`, `island-style='pill'`,
+  `notification-peek=false`, `mascot-enabled=false`.
+- Result: `Enabled: Yes / State: ACTIVE`, settings persist across a
+  disable->enable cycle, no JS errors in the journal, gnome-shell alive.
+  `island run -- sleep 2` exits 0 (task provider reachable).
+- Known cosmetic noise: burst of `Can't update stage views … needs an
+  allocation` warnings on each enable (all within the enable second,
+  not ongoing). Already seen in the pre-fork test; upstream/GNOME 51.
+- Screenshot before/after: not captured — `gnome-screenshot` fails on
+  this Wayland session. Bar-appearance, clock-click, media/volume
+  visuals, and lock/unlock still need a manual check by the user.
+
+### 2026-12-12 — Phase 2b island theming (executed, before Phase 2 defaults)
+
+- Palette source: `~/.config/gtk-4.0/colors.css` (Matugen, source `#dc5312`).
+  Island background chosen: `surface_container #2b1c17`.
+- `stylesheet.css`: island bg/fades/topbar-glass/QS bg `#000` -> `#2b1c17`;
+  borders -> `outline_variant #55433c`; text `#fff`/`rgba(255,255,255,x)` ->
+  `on_surface #f9ddd3` warm equivalents (alpha-0.5 tier bumped to 0.58 for
+  >=4.5:1 on the new surface: measured 4.2:1 at 0.5, 5.2:1 at 0.58);
+  accent `#4da3ff`/`rgba(77,163,255,x)` -> `primary #ffb59a`, text on accent
+  -> `on_primary #5b1b00` (checked pills, selected day, timer start,
+  switch checked track -> `primary_container #802a00`, timer hover ->
+  `primary_fixed #ffdbce`).
+- `ui/islandFx.js`: `DEFAULT_GLOW` -> `[255,181,154]`, glow contrast math
+  now uses `on_surface` RGB instead of pure white.
+- `ui/views/dashboard/graph.js`: `normal/down` -> primary, `crit` -> error
+  `#ffb4ab`, `dim`/grid whites -> on_surface.
+- Verified: CSS braces balanced, JS syntax OK, `eventParse` unit test
+  passes, headless GNOME 51 nested `t_island` loads ACTIVE with no
+  CRITICALs after `glib-compile-schemas schemas/`. Visual check on the
+  live bar still pending (requires Phase 3 symlink install).
+
+## Open decisions
+
+- D1 `notification-peek`: off (stock banners, recommended for trial) vs on.
+- D2 Idle pill: auto-hide (recommended) vs always-on mascot/time pill.
+- D3 Style: floating pill (recommended) vs notch.
+- D4 Mascot: off (recommended, Material look) vs keep pixel mascot.
+- D5 Fish shell hook: defer vs add in Phase 4.
