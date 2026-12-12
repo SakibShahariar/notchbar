@@ -4,11 +4,12 @@ import St from 'gi://St';
 
 const SHINE_MS = 1800;
 const DRIFT_MS = [5200, 7400];
-const DEFAULT_GLOW = [0, 120, 215];
+const DEFAULT_GLOW = [255, 181, 154]; // Material primary #ffb59a (fork theme)
 
 // The glow sits behind text, so a pale album colour at full strength washed secondary text
-// (white at 65%) down to 1.9:1. Each colour gets the strongest alpha up to GLOW_MAX_ALPHA that
+// (on_surface at 65%) down to 1.9:1. Each colour gets the strongest alpha up to GLOW_MAX_ALPHA that
 // still leaves that text 4.5:1 where both blobs overlap (Apple HIG, Accessibility > Vision).
+const TEXT_RGB = [249, 221, 211]; // on_surface #f9ddd3 (fork theme)
 const GLOW_MAX_ALPHA = 0.42;
 const GLOW_MIN_ALPHA = 0.05;
 const TEXT_ALPHA = 0.65;
@@ -26,7 +27,7 @@ export function glowAlpha(rgb) {
     for (let a = GLOW_MAX_ALPHA; a > GLOW_MIN_ALPHA; a -= 0.01) {
         const overlap = 1 - (1 - a) ** 2;
         const bg = rgb.map(c => c * overlap);
-        const fg = bg.map(c => 255 * TEXT_ALPHA + c * (1 - TEXT_ALPHA));
+        const fg = bg.map((c, i) => TEXT_RGB[i] * TEXT_ALPHA + c * (1 - TEXT_ALPHA));
         if ((luminance(fg) + 0.05) / (luminance(bg) + 0.05) >= MIN_CONTRAST)
             return Math.round(a * 100) / 100;
     }
@@ -57,8 +58,8 @@ class IslandFx extends St.Widget {
         this._shineCore = new St.Widget({style_class: 'di-island-shine-core', opacity: 0});
         this.add_child(this._shineHalo);
         this.add_child(this._shineCore);
-        // Black-to-clear strips over the light at both clip edges, so a glow fades into the
-        // pill's black instead of ending in a hard vertical line (the island is pure black).
+        // Surface-to-clear strips over the light at both clip edges, so a glow fades into the
+        // pill's surface_container instead of ending in a hard vertical line (fork theme).
         this._fades = ['left', 'right'].map(side => {
             const fade = new St.Widget({style_class: `di-island-fx-fade di-island-fx-fade-${side}`});
             this.add_child(fade);
