@@ -215,6 +215,21 @@ readable in System tab.
 - Pending manual after relogin: themed island visual check, lock/unlock,
   media/volume live check.
 
+### 2026-12-12 — Relogin verification (fork live)
+
+- After logout/login the fork loads in the main session:
+  `Version: 0.2.1+sakib.1`, `State: ACTIVE`, URL = fork.
+- New-shell journal: no JS errors; live disable->enable cycle clean.
+  (Old shell logged one `this._settings is null` JS ERROR during
+  logout teardown at 21:55 — upstream code, session ending anyway;
+  watch for recurrence at next logout.)
+- `auto-hide-idle` was found explicitly `false` after relogin
+  (trial value was true); restored to true. Cause unknown — possibly
+  a prefs toggle; fork default is now true regardless.
+- Themed task demo (`island run`) and notification-peek demo fired
+  successfully in the live session. Visual theme check is manual
+  (Shell Screenshot DBus is AccessDenied in the real session).
+
 ## Open decisions
 
 - D1 `notification-peek`: off (stock banners, recommended for trial) vs on.
