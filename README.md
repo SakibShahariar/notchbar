@@ -49,7 +49,8 @@ pieces of the top bar you would otherwise keep around.
 Personal fork of snehangshu2002/notchbar 0.2.1, GPL-3.0-or-later. Island
 features stay, but the top bar is left untouched:
 - macOS transparent top bar and island-style Quick Settings are **off by default**
-- Island defaults to floating pill, hides when idle, notification peek and mascot off
+- Island defaults to floating pill, hides when idle, mascot off;
+  notifications peek in the island instead of the stock GNOME banner
 - Centre clock hides only while the island is shown over it, then returns
 - Island themed to the current Matugen Material palette — after a palette
   change run `tools/apply-material-palette.sh` (see `docs/personal-plan.md`)
@@ -387,7 +388,7 @@ Extensions app. There are three pages.
 | Dashboard width / height | 560 × 330 | Size of the opened dashboard |
 | Expand on hover | Off | Open details while the pointer is over the island |
 | Hide when idle | On (this fork) | Fade out when there is nothing to show; hover the top edge to reveal |
-| Notification banner peek | Off (this fork) | New notifications peek out of the island |
+| Notification banner peek | On (this fork) | New notifications peek out of the island instead of the GNOME banner |
 | File drop shelf | On | The [Shelf](#file-drop-shelf) tab: drop, paste or pick files to hold for later |
 | Scroll wheel volume | On | Scroll on the island or media card |
 | Task alert threshold | 10 s | Minimum command duration for task alerts |

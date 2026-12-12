@@ -282,9 +282,18 @@ still wins if both are on. Prefs switch added on the Desktop page.
 - Live session needs a relogin to load the teal CSS/JS. Future palette
   changes: run the script, commit, relogin.
 
+### 2026-12-13 — Notifications in the notch (peek default on)
+
+User decision: use the island peek instead of the stock GNOME banner.
+Live dconf `notification-peek=true` and fork schema default flipped
+false->true. Upstream fallbacks remain by design: CRITICAL
+notifications, fullscreen windows, and hidden-island cases still use
+GNOME's banner. With peek on, the island showing also hides the centre
+clock (dynamic clock-hide, after relogin).
+
 ## Open decisions
 
-- D1 `notification-peek`: off (stock banners, recommended for trial) vs on.
+- D1 `notification-peek`: resolved 2026-12-13 — ON (island instead of stock banner).
 - D2 Idle pill: auto-hide (recommended) vs always-on mascot/time pill.
 - D3 Style: floating pill (recommended) vs notch.
 - D4 Mascot: off (recommended, Material look) vs keep pixel mascot.

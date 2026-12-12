@@ -56,7 +56,7 @@
       <summary>Fade the island out when there is nothing to show</summary>
     </key>
     <key name="notification-peek" type="b">
-      <default>false</default>
+      <default>true</default>
       <summary>Briefly expand incoming notifications inside the island</summary>
     </key>
     <key name="enable-file-shelf" type="b">
