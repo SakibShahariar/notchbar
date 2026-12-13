@@ -67,6 +67,7 @@ features stay, but the top bar is left untouched:
   - [System alerts and notifications](#system-alerts-and-notifications)
   - [Dashboard](#dashboard)
   - [File Drop Shelf](#file-drop-shelf)
+  - [Answer prompts in the island](#answer-prompts-in-the-island)
   - [Optional extras](#optional-extras)
   - [Desktop tweaks](#desktop-tweaks)
 - [Installation](#installation)
@@ -209,9 +210,8 @@ the tab bar to switch tabs.
 | **System** | CPU graph and per-core bars, RAM / swap / disk, GPU and temperature when the machine reports them, network up and down, uptime, load, top processes. Detailed sampling runs only while this tab is on screen. |
 | **Notifications** | Notification list with dismiss, Clear all and a Do Not Disturb switch |
 | **Timer** | Countdown and Pomodoro timer; the island shows a ring while it runs |
-| **Shelf** | A tray for files: drop, paste or pick them, then drag them out, copy them or send them to your phone ([details](#file-drop-shelf)) |
+| **Shelf** | **Pinned:** files you drop, paste or pick, then drag out, copy or send to your phone. **Recent:** your last 15 copies (text, images, files), optional (Super+V) ([details](#file-drop-shelf)) |
 | **AI** | Chat with Gemini or ChatGPT (see below) |
-| **Clipboard** | Last 15 copied texts, optional (Super+V) |
 | **Notes** | A scratchpad saved to your data folder, optional |
 
 The top bar's tray icons can move into a row inside the dashboard, leaving only Quick Settings in
@@ -220,7 +220,11 @@ the bar.
 ### File Drop Shelf
 
 A temporary tray for files you want to move between windows, apps or workspaces without
-keeping two windows side by side.
+keeping two windows side by side. It has two parts: **Pinned** (what you keep) on top and
+**Recent** (clipboard history, if you turn it on) below. Each Recent row has a pin button that
+moves it up into Pinned; text stays in memory, an image is saved like a pasted one.
+
+<img src="docs/media/screenshots/shelf.png" alt="The Shelf tab: pinned files and links on top, recent copies below with pin buttons" width="400">
 
 - **Drop files on the notch.** Drag a file from Files, a browser or any app to the island: it
   opens on the Shelf tab, and you drop the file on the open panel. The thin top-bar strip above
@@ -233,9 +237,35 @@ keeping two windows side by side.
   the file, use **Copy All** to paste the files in Files, or **Send to Phone** through
   [GSConnect](https://extensions.gnome.org/extension/1319/gsconnect/).
 
+Recent keeps the last 15 copied texts, images and files in memory only; phone codes are never
+kept. Click a row to copy it again.
+
 The Shelf holds references to your files, not copies. It empties when you lock the screen, log
 out or disable the extension. On Wayland, drops and drags go through a small invisible helper window
 over the island. Window-effect extensions such as Burn My Windows are told to leave it alone.
+
+### Answer prompts in the island
+
+Off by default. When Claude Code, `sudo`, `ssh` or `git` needs an answer, the island shows the
+question and you answer there: a choice, Allow / Deny, or a password.
+
+| Claude Code permission | Claude Code question |
+| --- | --- |
+| <img src="docs/media/screenshots/prompt-permission.png" alt="Claude Code asking to run a Bash command, with Deny and Allow" width="400"> | <img src="docs/media/screenshots/prompt-question.png" alt="A question from Claude Code with three options" width="400"> |
+| **sudo password** | |
+| <img src="docs/media/screenshots/prompt-sudo.png" alt="sudo asking for a password in the island" width="400"> | |
+
+- **Claude Code** (in a terminal, or a Code session in the Claude app): permission requests and
+  Claude's multiple-choice questions, through a hook. The Claude app's own notifications can't be
+  answered from outside.
+- **sudo, ssh, git:** passwords and passphrases through their standard "askpass" option.
+- **Your scripts:** `island ask "Deploy?" yes no` prints the chosen answer.
+
+It only asks when you are elsewhere: if the asking terminal or app is the focused window, the
+question stays there. The island always shows who is asking. It never takes the keyboard by itself: click the
+field or press Super+Return to type. **Answer in terminal** hands the question back. It needs the
+small `notchbar-ask` helper, built from source with `helper/install.sh` (needs Rust). Setup and
+the security model: [docs/prompts.md](docs/prompts.md).
 
 ### Optional extras
 
@@ -246,7 +276,7 @@ over the island. Window-effect extensions such as Burn My Windows are told to le
   and [Claude Code](https://claude.com/claude-code) does the request. Speech is recognised on
   your machine with whisper.cpp and replies are read aloud with Piper. The island shows each step.
   It runs with your own Claude Code permissions. Details: [docs/voice-agent.md](docs/voice-agent.md).
-- **Clipboard history, notes and weather** are off until you turn them on.
+- **Clipboard history (the Shelf's Recent list), notes and weather** are off until you turn them on.
 
 ### Desktop tweaks
 
@@ -278,7 +308,7 @@ maximized, is off by default in this fork and can be turned on on the Island pag
 | AI chat window | | WebKitGTK 6.0 (`gir1.2-webkit-6.0` on Debian/Ubuntu); otherwise your browser opens |
 | Voice agent | | PipeWire (`pw-record`), Claude Code, and the files from `tools/voice-setup.sh` |
 
-### Option 1: from the GitHub release (recommended for now)
+### Option 1: from the GitHub release (recommended)
 
 1. Download `notchbar@snehangshu2002.github.io.shell-extension.zip` from the
    [latest release](https://github.com/snehangshu2002/notchbar/releases/latest).
@@ -298,14 +328,10 @@ maximized, is off by default in this fork and can be turned on on the Island pag
 
    Or use the **Extensions** app or **Extension Manager**, where it now shows up as Notchbar.
 
-### Option 2: Extension Manager / extensions.gnome.org
+To update, download the new zip from the latest release, run the same `install --force` command
+and log in again. There are no automatic updates.
 
-Notchbar has been submitted to [extensions.gnome.org](https://extensions.gnome.org) and is
-waiting for review. Once it is approved you will be able to search for **Notchbar** in
-[Extension Manager](https://flathub.org/apps/com.mattjakeman.ExtensionManager) and install it with
-one click. Until then, use Option 1.
-
-### Option 3: from source
+### Option 2: from source
 
 ```bash
 git clone https://github.com/snehangshu2002/notchbar.git
@@ -392,14 +418,14 @@ Extensions app. There are three pages.
 | Expand on hover | Off | Open details while the pointer is over the island |
 | Hide when idle | On (this fork) | Fade out when there is nothing to show; hover the top edge to reveal |
 | Notification banner peek | On (this fork) | New notifications peek out of the island instead of the GNOME banner |
-| File drop shelf | On | The [Shelf](#file-drop-shelf) tab: drop, paste or pick files to hold for later |
 | Scroll wheel volume | On | Scroll on the island or media card |
 | Task alert threshold | 10 s | Minimum command duration for task alerts |
 | Clear OTP from clipboard | 60 s | 0 keeps it |
 | System alerts | All on | Lock keys, Do Not Disturb, power, removable drives, Bluetooth |
 
-**Extras:** mascot (shape, colour, idle layout), AI chat backend and shortcut, voice agent,
-clipboard history, notes, weather (location and units).
+**Extras:** Shelf (file drop area, Recent clipboard, shortcut), prompts (on/off, passwords,
+wait time, shortcut, helper path, setup lines), mascot (shape, colour, idle layout), AI chat
+backend and shortcut, voice agent, notes, weather (location and units).
 
 **Desktop:** the [desktop tweaks](#desktop-tweaks) listed above.
 
@@ -408,7 +434,8 @@ clipboard history, notes, weather (location and units).
 | Shortcut | Action | Notes |
 | --- | --- | --- |
 | Super+I | Open or close AI chat | Can be changed in Extras |
-| Super+V | Open or close clipboard history | Only while clipboard history is on |
+| Super+V | Open or close the Shelf | Only while Recent clipboard is on |
+| Super+Return | Type into the prompt on the island | Only while prompts are on and one is showing |
 | Super+Alt+Space | Start or stop listening | Only while the voice agent is on; pressing it while it works cancels |
 | Right-click the island | Pin the current activity open | Right-click again to unpin |
 
@@ -479,6 +506,27 @@ Remove the `source` line from `~/.bashrc` / `~/.zshrc`, the `~/.local/bin/island
 `~/.local/share/dynamic-island`.
 
 ## Changelog
+
+### 0.3.0 (2026-12-12)
+
+- **Answer prompts in the island** (off by default): Claude Code permission requests and
+  questions, sudo / ssh / git passwords and `island ask` from your scripts show up in the island
+  and you answer there. While you're in the asking terminal, it asks there instead. Needs the
+  small `notchbar-ask` helper, built from source (`helper/install.sh`, needs Rust). Details:
+  [docs/prompts.md](docs/prompts.md).
+- **Shelf and clipboard in one tab:** Pinned (files, links, pinned text) on top, Recent (your last
+  15 copies, now including files copied in Files) below, with a pin button. Super+V opens it.
+- Fixed a task alert that stayed on "Running" after a command finished in terminals that add
+  their own prompt hooks (Ghostty, oh-my-posh).
+
+### 0.2.2 (2026-12-12)
+
+- Cleaner, smaller code: about 560 fewer lines, with duplicated save/load, settings-row, shortcut
+  and window-placement code now shared.
+- Less work while idle: island settings are no longer read on every animation frame, the side
+  "ears" redraw once per frame, and media updates skip player changes that don't affect the island.
+- Notchbar is now distributed through GitHub releases only, not extensions.gnome.org. Install
+  and update it from the [latest release](https://github.com/snehangshu2002/notchbar/releases/latest).
 
 ### 0.2.1 (2026-12-12)
 

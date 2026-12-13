@@ -87,12 +87,12 @@ clip() { ev "imports.gi.St.Clipboard.get_default().set_text(imports.gi.St.Clipbo
 clip "first snippet"; clip "second snippet"; clip "first snippet"
 ev "$X JSON.stringify(e._extras._clips.items.map(c=>c.text))"
 ev "$X e._views.otp.update({code:'482913', app:'Phone'}); e._views.otp._copy(); 'copied'" >/dev/null; sleep 0.6
-ev "$X JSON.stringify({items:e._extras._clips.items.length, hasCode:e._extras._clips.items.some(c=>c.text==='482913'), tab:d._tabButtons.clipboard.visible, rows:d._clipboard._list.get_n_children()})"
-ev "$X d._clipboard._list.get_child_at_index(1).get_child_at_index(0).emit('clicked', 1); 'ok'" >/dev/null; sleep 0.5
+ev "$X JSON.stringify({items:e._extras._clips.items.length, hasCode:e._extras._clips.items.some(c=>c.text==='482913'), recent:d._shelf.recent.actor.visible, rows:d._shelf.recent._list.get_n_children()})"
+ev "$X d._shelf.recent._list.get_child_at_index(1).get_child_at_index(0).emit('clicked', 1); 'ok'" >/dev/null; sleep 0.5
 ev "const St=imports.gi.St; St.Clipboard.get_default().get_text(St.ClipboardType.CLIPBOARD, (_c, t) => { global._diClip = t; }); 'ok'" >/dev/null; sleep 0.3
 ev "String(global._diClip)"
-ev "$X d._clipboard._list.get_child_at_index(0).get_child_at_index(1).emit('clicked', 1); JSON.stringify(e._extras._clips.items.map(c=>c.text))"
-ev "$X e._settings.set_boolean('enable-clipboard-history', false); JSON.stringify({provider: e._extras._clips, tab:d._tabButtons.clipboard.visible})"
+ev "$X d._shelf.recent._list.get_child_at_index(0).get_child_at_index(2).emit('clicked', 1); JSON.stringify(e._extras._clips.items.map(c=>c.text))"
+ev "$X e._settings.set_boolean('enable-clipboard-history', false); JSON.stringify({provider: e._extras._clips, recent:d._shelf.recent.actor.visible})"
 
 echo "-- 5: scratchpad saves (debounced) and loads after re-enable"
 ev "$X e._settings.set_boolean('enable-notes', true); 'ok'" >/dev/null; sleep 0.5

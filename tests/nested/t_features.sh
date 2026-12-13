@@ -43,7 +43,7 @@ sleep 0.6
 ev "$X JSON.stringify({resumed:e._displayed()?.view})"
 kill $A; sleep 1
 
-echo "-- 4: Notification banner peek (new notification shows banner, GSConnect skipped, DND respected)"
+echo "-- 4: Notification banner peek (new notification shows banner, GSConnect peeks too (fork), DND respected)"
 mkdir -p "$XDG_DATA_HOME/applications"
 printf '[Desktop Entry]\nType=Application\nName=TestApp\nExec=true\nNoDisplay=true\n' > "$XDG_DATA_HOME/applications/org.example.TestApp.desktop"
 printf '[Desktop Entry]\nType=Application\nName=GSConnect\nExec=true\nNoDisplay=true\n' > "$XDG_DATA_HOME/applications/org.gnome.Shell.Extensions.GSConnect.desktop"

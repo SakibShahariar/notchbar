@@ -3,6 +3,8 @@
 #
 #   island run [--] <command> [args...]   run it, show it on the island, exit with its code
 #   island progress <fraction>            from inside `island run`, report 0.0–1.0 progress
+#   island ask "<question>" [option...]    ask in the island; prints the choice (or typed text),
+#                                         exit 1 if unanswered (needs notchbar-ask, helper/)
 #
 # Unlike the shell hook, `island run` shows the task at once (you asked for it). The finish
 # flash still follows the extension's "Task alert threshold". Only the command line, exit
@@ -34,7 +36,7 @@ __di_now_us() {
 }
 
 usage() {
-    sed -n '4,5p' "$0" | sed 's/^# \{0,1\}//' >&2
+    sed -n '4,7p' "$0" | sed 's/^# \{0,1\}//' >&2
     exit 2
 }
 
@@ -75,8 +77,19 @@ cmd_progress() {
     exit 0
 }
 
+cmd_ask() {
+    [ $# -eq 0 ] && usage
+    local helper=${DI_ASKPASS_PATH:-$HOME/.local/bin/notchbar-ask}
+    if [ ! -x "$helper" ]; then
+        echo "island ask: notchbar-ask not found at $helper (build it with helper/install.sh)" >&2
+        exit 1
+    fi
+    NOTCHBAR_ASK_SOURCE=${NOTCHBAR_ASK_SOURCE:-$(cat "/proc/$PPID/comm" 2>/dev/null)} exec "$helper" ask "$@"
+}
+
 case "${1:-}" in
     run) shift; cmd_run "$@" ;;
+    ask) shift; cmd_ask "$@" ;;
     progress) shift; cmd_progress "$@" ;;
     *) usage ;;
 esac

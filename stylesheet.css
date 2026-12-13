@@ -919,10 +919,6 @@
     font-weight: bold;
 }
 
-.di-dash-value-big {
-    font-size: 1.15em;
-}
-
 .di-dash-net-down {
     color: #a0d49b;
 }
@@ -936,8 +932,8 @@
     background-color: rgba(224, 228, 219, 0.05);
 }
 
-/* Labelled bars with a value (Copyright (C) 2026 zickrian,
-   GPL-3.0-or-later): bold name, 5 px track, bold right-aligned value. */
+/* Copyright (C) 2026 zickrian, GPL-3.0-or-later.
+   Labelled bars with a value: bold name, 5 px track, bold right-aligned value. */
 .di-dash-meter {
     spacing: 8px;
 }
@@ -1632,10 +1628,6 @@
     padding: 3px 6px;
 }
 
-.di-shelf-pill-active {
-    background-color: rgba(160, 212, 155, 0.35);
-}
-
 .di-shelf-pill-content {
     spacing: 5px;
 }
@@ -1643,6 +1635,182 @@
 .di-shelf-actions {
     spacing: 6px;
     padding: 2px 2px 0;
+}
+
+/* Shelf: the drop hint shrinks to a strip when Recent sits below it. */
+.di-shelf-empty-compact {
+    padding: 10px 16px;
+    spacing: 4px;
+}
+
+.di-shelf-recent {
+    spacing: 4px;
+    padding-top: 10px;
+}
+
+.di-shelf-section-head {
+    spacing: 8px;
+    padding: 0 8px 0 2px;
+}
+
+.di-shelf-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(224, 228, 219, 0.55);
+}
+
+.di-shelf-recent-text {
+    font-size: 12px;
+    color: #e0e4db;
+}
+
+.di-shelf-recent-time {
+    font-size: 10px;
+    color: rgba(224, 228, 219, 0.58);
+}
+
+.di-shelf-recent-thumb {
+    border-radius: 6px;
+}
+
+.di-shelf-recent-empty {
+    font-size: 11px;
+    color: rgba(224, 228, 219, 0.45);
+    padding: 8px 0;
+}
+
+.di-shelf-item:copied {
+    background-color: rgba(48, 209, 88, 0.2);
+}
+
+/* Prompt: a terminal tool waiting for an answer */
+.di-prompt {
+    spacing: 6px;
+    padding: 2px 4px;
+}
+
+.di-prompt-head {
+    spacing: 6px;
+}
+
+.di-prompt-icon {
+    color: rgba(224, 228, 219, 0.75);
+}
+
+.di-prompt-source {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(224, 228, 219, 0.75);
+}
+
+.di-prompt-where,
+.di-prompt-count {
+    font-size: 11px;
+    color: rgba(224, 228, 219, 0.58);
+}
+
+.di-prompt-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e4db;
+}
+
+.di-prompt-body {
+    font-size: 12px;
+    font-family: monospace;
+    color: rgba(224, 228, 219, 0.7);
+    padding: 4px 8px;
+    border-radius: 8px;
+    background-color: #272b25;
+}
+
+.di-prompt-choices {
+    spacing: 6px;
+}
+
+.di-prompt-row {
+    spacing: 6px;
+}
+
+.di-prompt-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #e0e4db;
+    background-color: #272b25;
+}
+
+.di-prompt-btn:hover,
+.di-prompt-btn:focus {
+    background-color: rgba(224, 228, 219, 0.2);
+}
+
+/* Feedback on press, not on release. */
+.di-prompt-btn:active,
+.di-prompt-btn:checked {
+    background-color: rgba(160, 212, 155, 0.45);
+}
+
+.di-prompt-primary {
+    font-weight: 600;
+    color: #073910;
+    background-color: #a0d49b;
+}
+
+.di-prompt-primary:hover,
+.di-prompt-primary:focus {
+    background-color: #bbf0b6;
+}
+
+.di-prompt-primary:active {
+    color: #bbf0b6;
+    background-color: #225025;
+}
+
+.di-prompt-secondary {
+    color: rgba(224, 228, 219, 0.85);
+}
+
+.di-prompt-entry {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #e0e4db;
+    caret-color: #e0e4db;
+    selection-background-color: rgba(160, 212, 155, 0.5);
+    background-color: #272b25;
+    border: 1px solid rgba(224, 228, 219, 0.14);
+}
+
+.di-prompt-entry:focus {
+    border: 1px solid #a0d49b;
+}
+
+.di-prompt-foot {
+    spacing: 8px;
+}
+
+.di-prompt-skip {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    color: rgba(224, 228, 219, 0.55);
+}
+
+.di-prompt-skip:hover,
+.di-prompt-skip:focus {
+    color: #e0e4db;
+    background-color: rgba(224, 228, 219, 0.1);
+}
+
+.di-prompt-hint {
+    font-size: 10px;
+    color: rgba(224, 228, 219, 0.4);
+}
+
+.di-prompt:answered .di-prompt-title {
+    color: #30d158;
 }
 
 /* Notification Banner Peek */
@@ -1736,39 +1904,16 @@
     color: rgba(224, 228, 219, 0.65);
 }
 
-/* Shared header label for the AI, Clipboard and Notes tabs. */
+/* Shared header label for the AI and Notes tabs. */
 .di-dash-section-title {
     font-weight: bold;
     font-size: 0.95em;
     color: rgba(224, 228, 219, 0.85);
 }
 
-.di-dash-clips,
 .di-dash-notes,
 .di-dash-ai {
     spacing: 8px;
-}
-
-.di-dash-clip-main {
-    padding: 6px 10px;
-}
-
-.di-dash-clip-text {
-    font-size: 0.9em;
-}
-
-.di-dash-clip-time {
-    font-size: 0.75em;
-    color: rgba(224, 228, 219, 0.58);
-}
-
-.di-dash-clip-thumb {
-    margin-right: 10px;
-    border-radius: 6px;
-}
-
-.di-dash-clip:copied {
-    background-color: rgba(48, 209, 88, 0.2);
 }
 
 .di-dash-notes-entry,
@@ -2018,8 +2163,8 @@
     background-color: rgba(224, 228, 219, 0.1) !important;
 }
 
-/* Reminders tab. Copyright (C) 2026 zickrian,
-   GPL-3.0-or-later. */
+/* Copyright (C) 2026 zickrian, GPL-3.0-or-later.
+   Reminders tab. */
 .di-dash-reminders {
     spacing: 6px;
 }

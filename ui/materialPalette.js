@@ -87,7 +87,7 @@ export class MaterialPalette {
                     return;
                 // No Matugen palette (fresh nested test config): static fallback is fine.
                 if (!e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND))
-                    console.warn(`dynamic-island: material palette read failed: ${e.message}`);
+                    console.warn(`notchbar: material palette read failed: ${e.message}`);
                 callback(null);
             }
         });
@@ -164,7 +164,7 @@ export class MaterialPalette {
                     theme.load_stylesheet(Gio.File.new_for_path(this._overridePath)))
                     this._overrideLoaded = true;
             } catch (e) {
-                console.warn(`dynamic-island: material palette apply failed: ${e.message}`);
+                console.warn(`notchbar: material palette apply failed: ${e.message}`);
             }
         }
         // JS-side colours (media glow, dashboard graphs): mutate in place so

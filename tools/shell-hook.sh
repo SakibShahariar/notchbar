@@ -10,6 +10,11 @@
 #
 # Threshold: the extension's "Task alert threshold" preference, read once when the shell
 # starts. Override with DI_TASK_THRESHOLD=<seconds> before sourcing. Disable with DI_DISABLE=1.
+#
+# Passwords in the island (opt-in): set DI_ASKPASS=1 before sourcing and sudo, ssh and git ask
+# for passwords through notchbar-ask (helper/, see docs/prompts.md) instead of the terminal.
+# Needs "Answer prompts" and "Allow password prompts" on in the preferences. With either off,
+# the island not running, or "Answer in terminal" clicked, the helper asks in the terminal.
 
 [ -n "${DI_DISABLE:-}" ] && return 0
 # Only interactive shells with gdbus available; anything else is left untouched, silently.
@@ -20,6 +25,17 @@ command -v gdbus >/dev/null 2>&1 || return 0
 __di_loaded=1
 
 __di_dir=$(cd "$(dirname "${BASH_SOURCE[0]:-${(%):-%x}}")" 2>/dev/null && pwd)
+
+if [ "${DI_ASKPASS:-0}" = 1 ]; then
+    __di_askpass=${DI_ASKPASS_PATH:-$HOME/.local/bin/notchbar-ask}
+    if [ -x "$__di_askpass" ]; then
+        export SUDO_ASKPASS=$__di_askpass SSH_ASKPASS=$__di_askpass GIT_ASKPASS=$__di_askpass
+        # OpenSSH 8.4+: use the askpass even with a terminal attached.
+        export SSH_ASKPASS_REQUIRE=prefer
+        alias sudo='sudo -A'
+    fi
+    unset __di_askpass
+fi
 if [ -z "${DI_TASK_THRESHOLD:-}" ]; then
     DI_TASK_THRESHOLD=$(gsettings --schemadir "$__di_dir/../schemas" get \
         org.gnome.shell.extensions.notchbar task-threshold-sec 2>/dev/null)
@@ -109,14 +125,29 @@ elif [ -n "${BASH_VERSION:-}" ] && [ "${BASH_VERSINFO[0]}" -ge 5 ]; then
         REPLY=$( { ( eval "$1" ) >/dev/null 2>&1 & } ; echo $! )
     }
     __di_armed=
+    # Commands run from PROMPT_COMMAND are never the user's, whatever order other tools
+    # (oh-my-posh, Ghostty, zoxide, ...) left them in: Ghostty adds its own after ours, which
+    # used to start a task for the previous command while the prompt sat idle.
+    __di_from_prompt() {
+        local IFS=$';\n' pc
+        for pc in ${PROMPT_COMMAND[*]}; do
+            pc=${pc#"${pc%%[![:space:]]*}"}
+            pc=${pc%"${pc##*[![:space:]]}"}
+            [[ -n $pc && $pc == "$BASH_COMMAND" ]] && return 0
+        done
+        return 1
+    }
+    __di_hist=
     __di_debug() {
         [ -z "$__di_armed" ] && return 0
+        __di_from_prompt && return 0
         __di_armed=
-        # PROMPT_COMMAND's own first command on an empty Enter is not a user command.
-        [ "$BASH_COMMAND" = "__di_precmd" ] && return 0
-        local h
+        local h n
         h=$(HISTTIMEFORMAT='' builtin history 1)
-        if [[ $h =~ ^\ *[0-9]+\*?\ +(.*)$ ]]; then h=${BASH_REMATCH[1]}; else h=$BASH_COMMAND; fi
+        if [[ $h =~ ^\ *([0-9]+)\*?\ +(.*)$ ]]; then n=${BASH_REMATCH[1]}; h=${BASH_REMATCH[2]}; fi
+        # Not added to history (leading space, ignoredups): name it by what actually runs.
+        if [[ -z $n || $n == "$__di_hist" ]]; then h=$BASH_COMMAND; fi
+        __di_hist=$n
         __di_begin "$h"
     }
     __di_precmd() { __di_end $?; }

@@ -61,7 +61,7 @@ To build the same zip locally, for testing an install by hand:
 
 ```bash
 gnome-extensions pack --force --extra-source=ui --extra-source=providers --extra-source=core \
-  --extra-source=tweaks --extra-source=prefs --extra-source=tools \
+  --extra-source=tweaks --extra-source=prefs --extra-source=tools --extra-source=helper \
   --extra-source=icons --extra-source=LICENSE
 ```
 
@@ -72,8 +72,9 @@ hand. Pushing a version tag:
 
 1. checks that the tag matches `version-name` in `metadata.json`,
 2. validates the settings schema and builds `notchbar@snehangshu2002.github.io.shell-extension.zip`,
-3. attaches the zip to a GitHub release,
-4. uploads it to extensions.gnome.org, where it waits for review.
+3. attaches the zip to a GitHub release.
+
+Releases are GitHub-only; nothing is uploaded to extensions.gnome.org. Tag only real releases.
 
 To make a release:
 
@@ -96,13 +97,7 @@ To make a release:
    git push origin :refs/tags/v0.1.2 && git tag -f v0.1.2 && git push origin v0.1.2
    ```
 
-The upload needs two repository secrets, `EGO_USERNAME` and `EGO_PASSWORD` (your
-extensions.gnome.org login); without them the release is still made and the upload is skipped.
-The upload agrees to extensions.gnome.org's upload terms, as ticking the boxes on its upload
-page does. Every upload is a new version in the review queue, so tag only real releases.
-
-To build the zip in CI without publishing, run the workflow by hand from the **Actions** tab and
-leave **publish** unticked.
+To build the zip in CI without making a release, run the workflow by hand from the **Actions** tab.
 
 ## Contributing
 

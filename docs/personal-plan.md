@@ -345,6 +345,22 @@ stylesheet hexes (green palette) remain the fallback. New
 and again after a file edit, no relogin. Regression suite
 (`t_island`, `t_banner`, `t_features`, `t_clockwhen`) passes.
 
+### 2026-12-13 — Upstream sync to v0.3.0
+
+Merged upstream/main (8 commits: terminal prompts in the island,
+Clipboard merged into Shelf, codebase simplification, GitHub-only
+releases). Conflicts in README/extension.js/metadata.json/
+providers/notifications.js/stylesheet.css resolved keeping fork
+semantics (defaults, peek-everything, clock-hide wiring, material
+palette) on upstream's new structure; version -> `0.3.0+sakib.1`.
+New upstream prompt/shelf CSS converted to the fork palette
+(on-primary text on primary buttons, solid
+surface_container_high cards). Schema auto-merged (fork defaults +
+upstream prompt keys). Regression with Eval enabled:
+`t_island`, `t_banner`, `t_features`, `t_dashboard`,
+`t_clockwhen`, `t_materialpalette` all pass, 0 JS errors. Live
+session needs a relogin to load 0.3.0.
+
 ## Open decisions
 
 - D1 `notification-peek`: resolved 2026-12-13 — ON (island instead of stock banner).
