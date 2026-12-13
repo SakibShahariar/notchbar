@@ -312,6 +312,21 @@ island actually renders above fullscreen windows. GNOME banner remains
 only when the island cannot peek (hidden, shelf drag, higher-priority
 activity). Side effect: island OSD now also shows over fullscreen.
 
+### 2026-12-13 — Shell-aligned surfaces (script v2)
+
+Aligned island tokens with Material-Gnome shell widgets (same Matugen
+generation): popup-menu surface = `surface_container` (already the
+island bg/border/accent match), QS unchecked toggles + panel hover =
+`surface_container_high`. Converted 17 card/button selectors
+(dashboard notif/timer/weather/cards, entries, media chips) from
+translucent `on_surface` washes to solid `surface_container_high`,
+softened island shadow to the shell popup shadow
+(`0 8px 16px rgba(0,0,0,.3)`). Script gained the
+`surface_container_high` token (round-trip tested with a synthetic
+palette). Palette at time of writing: green `#396f3b` source —
+desktop changed again at 08:45, script re-applied. Nested
+`t_island`/`t_dashboard` pass.
+
 ## Open decisions
 
 - D1 `notification-peek`: resolved 2026-12-13 — ON (island instead of stock banner).

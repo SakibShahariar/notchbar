@@ -21,24 +21,26 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 COLORS="${1:-$HOME/.config/gtk-4.0/colors.css}"
 
 # --- currently applied palette (updated by this script) ---
-OLD_SURFACE_CONTAINER="#1f1f21"
-OLD_ON_SURFACE="#e4e2e4"
-OLD_PRIMARY="#b9c7e1"
-OLD_ON_PRIMARY="#243145"
-OLD_OUTLINE_VARIANT="#44474c"
-OLD_PRIMARY_CONTAINER="#0f1d30"
-OLD_PRIMARY_FIXED="#d5e3fd"
+OLD_SURFACE_CONTAINER="#1c211b"
+OLD_SURFACE_CONTAINER_HIGH="#272b25"
+OLD_ON_SURFACE="#e0e4db"
+OLD_PRIMARY="#a0d49b"
+OLD_ON_PRIMARY="#073910"
+OLD_OUTLINE_VARIANT="#424940"
+OLD_PRIMARY_CONTAINER="#225025"
+OLD_PRIMARY_FIXED="#bbf0b6"
 OLD_ERROR="#ffb4ab"
-OLD_PRIMARY_RGB="185, 199, 225"
-OLD_ON_SURFACE_RGB="228, 226, 228"
-OLD_GRAPH_PRIMARY="0.73, 0.78, 0.88"
+OLD_PRIMARY_RGB="160, 212, 155"
+OLD_ON_SURFACE_RGB="224, 228, 219"
+OLD_GRAPH_PRIMARY="0.63, 0.83, 0.61"
 OLD_GRAPH_ERROR="1.0, 0.71, 0.67"
-OLD_GRAPH_ON_SURFACE="0.89, 0.89, 0.89"
+OLD_GRAPH_ON_SURFACE="0.88, 0.89, 0.86"
 
 [ -f "$COLORS" ] || { echo "palette file not found: $COLORS" >&2; exit 1; }
 
 ROOT="$ROOT" COLORS="$COLORS" SELF="${BASH_SOURCE[0]}" \
 OLD_SURFACE_CONTAINER="$OLD_SURFACE_CONTAINER" \
+OLD_SURFACE_CONTAINER_HIGH="$OLD_SURFACE_CONTAINER_HIGH" \
 OLD_ON_SURFACE="$OLD_ON_SURFACE" \
 OLD_PRIMARY="$OLD_PRIMARY" \
 OLD_ON_PRIMARY="$OLD_ON_PRIMARY" \
@@ -90,12 +92,13 @@ def contrast(a, b):
     return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
 
 new = {name: token(name) for name in (
-    "surface_container", "on_surface", "primary", "on_primary",
+    "surface_container", "surface_container_high", "on_surface", "primary", "on_primary",
     "outline_variant", "primary_container", "primary_fixed", "error")}
 
 env = os.environ
 mappings = [
     ("surface_container", env["OLD_SURFACE_CONTAINER"].lower(), new["surface_container"]),
+    ("surface_container_high", env["OLD_SURFACE_CONTAINER_HIGH"].lower(), new["surface_container_high"]),
     ("on_surface", env["OLD_ON_SURFACE"].lower(), new["on_surface"]),
     ("primary", env["OLD_PRIMARY"].lower(), new["primary"]),
     ("on_primary", env["OLD_ON_PRIMARY"].lower(), new["on_primary"]),
@@ -112,6 +115,7 @@ mappings = [
 
 for label, a, b in [
     ("on_surface on surface_container", new["on_surface"], new["surface_container"]),
+    ("on_surface on surface_container_high", new["on_surface"], new["surface_container_high"]),
     ("on_primary on primary", new["on_primary"], new["primary"]),
     ("on_surface on primary_container", new["on_surface"], new["primary_container"]),
 ]:
@@ -149,6 +153,7 @@ if not self_path.is_absolute():
 s = self_path.read_text()
 updates = {
     "OLD_SURFACE_CONTAINER": new["surface_container"],
+    "OLD_SURFACE_CONTAINER_HIGH": new["surface_container_high"],
     "OLD_ON_SURFACE": new["on_surface"],
     "OLD_PRIMARY": new["primary"],
     "OLD_ON_PRIMARY": new["on_primary"],
