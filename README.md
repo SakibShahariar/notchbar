@@ -53,8 +53,8 @@ features stay, but the top bar is left untouched:
   notifications peek in the island instead of the stock GNOME banner
 - Centre clock hides only while the island is shown over it, then returns
 - All notifications peek in the island — critical, GSConnect and fullscreen included
-- Island themed to the current Matugen Material palette — after a palette
-  change run `tools/apply-material-palette.sh` (see `docs/personal-plan.md`)
+- Island follows the Matugen palette live (`ui/materialPalette.js` watches
+  `~/.config/gtk-4.0/colors.css` and re-themes at runtime; see `docs/personal-plan.md`)
 
 ## Contents
 

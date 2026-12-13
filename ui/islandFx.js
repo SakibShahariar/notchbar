@@ -10,6 +10,19 @@ const DEFAULT_GLOW = [160, 212, 155]; // Material primary #a0d49b (fork theme)
 // (on_surface at 65%) down to 1.9:1. Each colour gets the strongest alpha up to GLOW_MAX_ALPHA that
 // still leaves that text 4.5:1 where both blobs overlap (Apple HIG, Accessibility > Vision).
 const TEXT_RGB = [224, 228, 219]; // on_surface #e0e4db (fork theme)
+
+// Live Matugen palette (ui/materialPalette.js) updates these in place.
+export function setDefaultGlow(rgb) {
+    DEFAULT_GLOW[0] = rgb[0];
+    DEFAULT_GLOW[1] = rgb[1];
+    DEFAULT_GLOW[2] = rgb[2];
+}
+
+export function setGlowTextRgb(rgb) {
+    TEXT_RGB[0] = rgb[0];
+    TEXT_RGB[1] = rgb[1];
+    TEXT_RGB[2] = rgb[2];
+}
 const GLOW_MAX_ALPHA = 0.42;
 const GLOW_MIN_ALPHA = 0.05;
 const TEXT_ALPHA = 0.65;
@@ -124,7 +137,7 @@ class IslandFx extends St.Widget {
         }
     }
 
-    // rgb array, `true` for the default blue, or null for no glow.
+    // rgb array, `true` for the default primary glow, or null for no glow.
     setGlow(color) {
         if (this._destroyed)
             return;

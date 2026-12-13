@@ -327,6 +327,24 @@ palette). Palette at time of writing: green `#396f3b` source —
 desktop changed again at 08:45, script re-applied. Nested
 `t_island`/`t_dashboard` pass.
 
+### 2026-12-13 — Live palette watcher replaces the script
+
+User asked again why colours do not follow Matugen changes; the
+script+relogin loop was the friction. `ui/materialPalette.js` now
+reads `~/.config/gtk-4.0/colors.css` at enable, rewrites the static
+stylesheet hexes in memory, and loads the result as an override
+stylesheet; a Gio file monitor (300ms debounce) reapplies live on
+palette changes — no script, no relogin. GNOME 51 `St.Theme` has no
+from-data loader, so the override goes through a cache file
+(`load_stylesheet(GFile)`), and custom sheets lose to the extension
+sheet at equal specificity, so every `.di-` class is doubled in the
+generated CSS (verified in a headless probe). Graph/glow JS colours
+update in place. `tools/apply-material-palette.sh` deleted; static
+stylesheet hexes (green palette) remain the fallback. New
+`t_materialpalette` nested test: synthetic palette applies at enable
+and again after a file edit, no relogin. Regression suite
+(`t_island`, `t_banner`, `t_features`, `t_clockwhen`) passes.
+
 ## Open decisions
 
 - D1 `notification-peek`: resolved 2026-12-13 — ON (island instead of stock banner).

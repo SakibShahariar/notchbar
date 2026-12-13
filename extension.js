@@ -14,6 +14,7 @@ import {ActivityQueue, Priority} from './core/activityQueue.js';
 import {Pager} from './core/pager.js';
 import {ScrollStepper} from './core/scrollStepper.js';
 import {Island} from './ui/island.js';
+import {MaterialPalette} from './ui/materialPalette.js';
 import {MediaView} from './ui/views/mediaView.js';
 import {OsdView} from './ui/views/osdView.js';
 import {TaskView} from './ui/views/taskView.js';
@@ -265,6 +266,9 @@ export default class DynamicIslandExtension extends Extension {
             // Must unwind before DashboardView destroys its trayBox.
             new TrayTweaks(this._settings, () => this._views?.dashboard?.trayBox),
         ];
+        // Fork: live Matugen palette (watches colors.css; see ui/materialPalette.js).
+        this._materialPalette = new MaterialPalette(this.path);
+        this._materialPalette.start();
         this._alertProviders = [
             new LockKeysProvider(this._queue, this._settings),
             new DndProvider(this._queue, this._settings),
@@ -830,6 +834,9 @@ export default class DynamicIslandExtension extends Extension {
         this._queue = null;
         this._island?.destroy();
         this._island = null;
+        // After the island is gone: unloading the palette override restyles actors.
+        this._materialPalette?.destroy();
+        this._materialPalette = null;
         this._settings = null;
         this._disabling = false;
     }
