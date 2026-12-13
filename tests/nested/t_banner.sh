@@ -50,7 +50,7 @@ ev "$X e._settings.set_boolean('notification-peek', false); 'peek off'"
 notify $APP b3 "third" "body three"
 ev "$peek"; ev "$tray"; waitHidden
 
-echo "-- 2b: peek on but island hidden (as over fullscreen) -> GNOME banner shows"
+echo "-- 2b: peek on but island hidden -> GNOME banner shows (real fullscreen now peeks: fork tracks above it)"
 ev "$X e._settings.set_boolean('notification-peek', true); 'peek on'"
 ev "$X e._island.visible=false; 'hidden'"
 notify $APP b4 "fourth" "body four"
@@ -73,12 +73,12 @@ ev "$X JSON.stringify({peek: e._queue.all.filter(a=>a.id==='notif-banner').map(a
 ev "Main.screenshotUI.close(true); 'closed'" >/dev/null; sleep 0.6
 ev "$X e._queue.remove('notif-banner'); 'cleared'" >/dev/null; waitHidden
 
-echo "-- 2e: CRITICAL -> GNOME banner only, island doesn't peek"
+echo "-- 2e: CRITICAL -> island peeks (fork), no GNOME banner"
 notify $APP b10 "urgent one" "body urgent" urgent
 ev "$X JSON.stringify({peek: e._queue.all.filter(a=>a.id==='notif-banner').map(a=>a.data.title), urgency: Main.messageTray.getSources().flatMap(s=>s.notifications).find(n=>n.title==='urgent one')?.urgency, banner: Main.messageTray._banner !== null})"
 waitHidden
 
-echo "-- 2c: GSConnect source never peeks -> GNOME banner"
+echo "-- 2c: GSConnect source peeks in island (fork; OTP still wins by priority) -> no GNOME banner"
 GSC=org.gnome.Shell.Extensions.GSConnect
 printf '[Desktop Entry]\nType=Application\nName=GSConnect\nExec=true\nNoDisplay=true\n' > $XDG_DATA_HOME/applications/$GSC.desktop
 # Match the quoted value: ev's own D-Bus success flag is also "true".
@@ -87,6 +87,7 @@ for i in $(seq 60); do
   case $r in *'"true"'*) break ;; esac; sleep 0.5
 done
 notify $GSC g1 "phone" "hello"
+ev "$X JSON.stringify({peek: e._queue.all.filter(a=>a.id==='notif-banner').map(a=>a.data.title), banner: Main.messageTray._banner !== null})"
 ev "$tray"; waitHidden
 
 echo "-- 3: disable restores _showNotification (prototype method again)"

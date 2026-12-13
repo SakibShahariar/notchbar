@@ -135,7 +135,8 @@ class Island extends St.Widget {
             return Clutter.EVENT_PROPAGATE;
         });
 
-        Main.layoutManager.addTopChrome(this, {affectsStruts: false, trackFullscreen: true});
+        // Fork: stay above fullscreen windows so notification peeks work there too.
+        Main.layoutManager.addTopChrome(this, {affectsStruts: false, trackFullscreen: false});
         this._ears = new NotchEars(this);
         this._syncStyleMode();
         this._morph.setActive(Boolean(this._style().spring));

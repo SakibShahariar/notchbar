@@ -5,7 +5,9 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {NotificationDestroyedReason, Urgency} from 'resource:///org/gnome/shell/ui/messageTray.js';
 
 const SETTINGS_SCHEMA = 'org.gnome.desktop.notifications';
-const GSCONNECT_APP_ID = 'org.gnome.Shell.Extensions.GSConnect';
+// Fork: no source exclusions — GSConnect notifications peek too. OTP codes still
+// win: OtpProvider registers first and its higher-priority activity makes
+// canReplaceBanner() decline the peek for the same notification.
 
 // Notification properties that change what the list shows. `acknowledged` flips whenever a
 // banner is shown or seen and doesn't affect our items, so it is left out on purpose.
@@ -123,14 +125,12 @@ export class NotificationsProvider {
             return;
         if (!this._settings.get_boolean('show-banners'))
             return;
-        if (source?._appId === GSCONNECT_APP_ID || source?.policy?.id === GSCONNECT_APP_ID)
-            return;
         // One decision per notification, made here and only here: either the island peeks it
         // and GNOME's banner is skipped, or the island stays out of it and GNOME's banner shows.
         // Deciding again when GNOME dequeues the banner raced with the island's visibility
         // (the screenshot UI closing as "Screenshot captured" arrives) and showed both.
-        // CRITICAL notifications always get GNOME's banner, so the island doesn't peek them.
-        if (n.urgency === Urgency.CRITICAL || !this._origShowNotification || !this._canReplaceBanner?.())
+        // Fork: CRITICAL notifications peek in the island too (no urgency exclusion).
+        if (!this._origShowNotification || !this._canReplaceBanner?.())
             return;
         try {
             if (this._onNewNotification(this._formatItem(n, source)) === true)
@@ -182,7 +182,7 @@ export class NotificationsProvider {
         let dropped = false;
         while (tray._notificationQueue.length > 0) {
             const n = tray._notificationQueue[0];
-            if (!this._peeked.has(n) || n.urgency === Urgency.CRITICAL)
+            if (!this._peeked.has(n))
                 break;
             tray._notificationQueue.shift();
             dropped = true;

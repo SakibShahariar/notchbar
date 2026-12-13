@@ -52,6 +52,7 @@ features stay, but the top bar is left untouched:
 - Island defaults to floating pill, hides when idle, mascot off;
   notifications peek in the island instead of the stock GNOME banner
 - Centre clock hides only while the island is shown over it, then returns
+- All notifications peek in the island — critical, GSConnect and fullscreen included
 - Island themed to the current Matugen Material palette — after a palette
   change run `tools/apply-material-palette.sh` (see `docs/personal-plan.md`)
 
@@ -186,8 +187,10 @@ Short alerts for things you usually only notice later. Each one can be turned of
 - USB drive or SD card connected or removed
 - Bluetooth device connected or disconnected
 
-New notifications peek out of the island instead of GNOME's banner. Critical notifications still
-use GNOME's own banner, and so does everything while a fullscreen window is open.
+New notifications peek out of the island instead of GNOME's banner. In this fork that includes
+critical and GSConnect-sourced notifications and notifications that arrive while a fullscreen
+window is open; GNOME's banner remains only as a fallback when the island cannot peek
+(hidden, shelf drag in progress, or a higher-priority activity is showing).
 
 ### Dashboard
 

@@ -169,13 +169,13 @@ export default class DynamicIslandExtension extends Extension {
         this._dashboard = new DashboardProvider(this._queue, {
             onNewNotification: item => this._onNewNotification(item),
             // Asked once per new notification. The island takes the banner unless peek is off,
-            // a real fullscreen window hides it, or something more important is on it. The
-            // screenshot UI doesn't count: it is already closing when "Screenshot captured"
-            // arrives, and the peek shows once it has faded out.
+            // the island itself is hidden, or something more important is on it. Fork: a
+            // fullscreen window no longer blocks the peek (island is top chrome above
+            // fullscreen). The screenshot UI doesn't count: it is already closing when
+            // "Screenshot captured" arrives, and the peek shows once it has faded out.
             canReplaceBanner: () => Boolean(this._settings?.get_boolean('notification-peek') &&
                 this._island?.visible &&
                 !this._shelf?.isDragging &&
-                !Main.layoutManager.primaryMonitor?.inFullscreen &&
                 (this._displayed()?.priority ?? 0) <= Priority.NOTIFICATION),
         });
         this._privacy = new PrivacyProvider(state => this._onPrivacyChanged(state));
@@ -285,7 +285,7 @@ export default class DynamicIslandExtension extends Extension {
             track_hover: true,
             visible: false,
         });
-        Main.layoutManager.addTopChrome(this._revealEdge, {affectsStruts: false, trackFullscreen: true});
+        Main.layoutManager.addTopChrome(this._revealEdge, {affectsStruts: false, trackFullscreen: false});
         Main.layoutManager.uiGroup.set_child_below_sibling(this._revealEdge, this._island);
         this._positionRevealEdge();
         this._signals.connect(this._revealEdge, 'notify::hover', () => {

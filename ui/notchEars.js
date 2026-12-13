@@ -49,7 +49,7 @@ export class NotchEars {
         area.connect('repaint', () => this._drawEar(area, isLeft));
         Main.layoutManager.addTopChrome(area, {
             affectsStruts: false,
-            trackFullscreen: true,
+            trackFullscreen: false,
         });
         return area;
     }

@@ -300,6 +300,18 @@ correctly did not follow on its own (static hexes by design). Ran
 `#b9c7e1`; idempotent on re-run, nested `t_island` passes. Live
 session picks it up at next relogin.
 
+### 2026-12-13 — All notifications peek (critical / GSConnect / fullscreen)
+
+User decision: the three upstream GNOME-banner fallbacks should use
+the notch too. Removed the GSConnect source exclusion and the
+CRITICAL urgency exclusion in `providers/notifications.js` (OTP still
+preempts by priority/registration order), removed the fullscreen
+clause in `extension.js` `canReplaceBanner`, and set
+`trackFullscreen: false` on island/notch ears/reveal edge so the
+island actually renders above fullscreen windows. GNOME banner remains
+only when the island cannot peek (hidden, shelf drag, higher-priority
+activity). Side effect: island OSD now also shows over fullscreen.
+
 ## Open decisions
 
 - D1 `notification-peek`: resolved 2026-12-13 — ON (island instead of stock banner).
